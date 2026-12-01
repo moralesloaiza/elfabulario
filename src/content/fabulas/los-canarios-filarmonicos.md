@@ -13,12 +13,12 @@ temas:
   - necedad
 forma: verso
 tradicion: hispanica
-autor: cayetano-fernández-cabello
+autor: cayetano-fernandez-cabello
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
 nota_curador: >-
-  Esta fábula se atribuye a [Cayetano Fernández Cabello](https://elfabulario.com/autores/cayetano-fernández-cabello/), sacerdote nacido en Cádiz y afincado en Sevilla, autor de las Fábulas ascéticas en verso castellano y en variedad de metros (1864), escritas para la formación religiosa y moral del futuro Alfonso XII; no ha sido posible confirmar en las fuentes digitales consultadas que esta pieza en concreto figure en el texto impreso de esa colección o de sus Nuevas fábulas ascéticas (1898), pero el tono, el metro y el epígrafe bíblico que la encabeza son coherentes con el resto de su obra. La cita latina inicial —«Aperiam in parabolis os meum», del Salmo 77, 2 según la numeración de la Vulgata (78, 2 en la numeración hebrea moderna), «abriré mi boca en parábolas»— es el mismo versículo que el Evangelio de Mateo (13, 35) aplica a la enseñanza por parábolas, y sitúa la pieza dentro de esa tradición: bajo la anécdota del maestro obcecado y los canarios que aprenden de oído se esconde una defensa de la fábula misma como forma de enseñar.
+  Esta fábula se atribuye a [Cayetano Fernández Cabello](https://elfabulario.com/autores/cayetano-fernandez-cabello/), sacerdote nacido en Cádiz y afincado en Sevilla, autor de las Fábulas ascéticas en verso castellano y en variedad de metros (1864), escritas para la formación religiosa y moral del futuro Alfonso XII; no ha sido posible confirmar en las fuentes digitales consultadas que esta pieza en concreto figure en el texto impreso de esa colección o de sus Nuevas fábulas ascéticas (1898), pero el tono, el metro y el epígrafe bíblico que la encabeza son coherentes con el resto de su obra. La cita latina inicial —«Aperiam in parabolis os meum», del Salmo 77, 2 según la numeración de la Vulgata (78, 2 en la numeración hebrea moderna), «abriré mi boca en parábolas»— es el mismo versículo que el Evangelio de Mateo (13, 35) aplica a la enseñanza por parábolas, y sitúa la pieza dentro de esa tradición: bajo la anécdota del maestro obcecado y los canarios que aprenden de oído se esconde una defensa de la fábula misma como forma de enseñar.
 
   ##### Glosario
 

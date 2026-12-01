@@ -16,7 +16,7 @@ temas:
   - vanidad
 forma: verso
 tradicion: hispanica
-autor: cayetano-fernández-cabello
+autor: cayetano-fernandez-cabello
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
@@ -24,7 +24,7 @@ traduccion: false
 moraleja: El progreso en la virtud, para ser duradero, no ha de ser efecto de
   fervores acelerados.
 nota_curador: >2
-    El caracol y el cigarrón pertenece a las Fábulas ascéticas en verso castellano y en variedad de metros (1864) de [Cayetano Fernández Cabello](https://elfabulario.com/autores/cayetano-fernández-cabello/): un cigarrón se burla del paso lento del caracol y presume de la distancia que cubre de un salto, mientras el caracol replica que prefiere avanzar despacio pero con rumbo cierto, sin arriesgarse a caer «como de plomo» tras un salto imprudente; el epígrafe latino que abre la pieza, tomado del Salmo 83, 7 («Ibant de virtute in virtutem», «iban de virtud en virtud»), orienta la lectura hacia el terreno espiritual, pues así como el caracol crece poco a poco, la virtud cristiana no se adquiere de un arrebato sino con paciencia sostenida. No ha sido posible confirmar una fuente clásica o esópica concreta para esta fábula en particular; todo indica que es pieza original de Fernández Cabello, escrita con el propósito devoto de la colección que compuso para la educación religiosa del futuro Alfonso XII.
+    El caracol y el cigarrón pertenece a las Fábulas ascéticas en verso castellano y en variedad de metros (1864) de [Cayetano Fernández Cabello](https://elfabulario.com/autores/cayetano-fernandez-cabello/): un cigarrón se burla del paso lento del caracol y presume de la distancia que cubre de un salto, mientras el caracol replica que prefiere avanzar despacio pero con rumbo cierto, sin arriesgarse a caer «como de plomo» tras un salto imprudente; el epígrafe latino que abre la pieza, tomado del Salmo 83, 7 («Ibant de virtute in virtutem», «iban de virtud en virtud»), orienta la lectura hacia el terreno espiritual, pues así como el caracol crece poco a poco, la virtud cristiana no se adquiere de un arrebato sino con paciencia sostenida. No ha sido posible confirmar una fuente clásica o esópica concreta para esta fábula en particular; todo indica que es pieza original de Fernández Cabello, escrita con el propósito devoto de la colección que compuso para la educación religiosa del futuro Alfonso XII.
 
     ##### Glosario
 

@@ -26,3 +26,19 @@
 # GSC; la redirigimos a la forma canónica para no perder tráfico.
 /autores/felix-maria-samaniego/  /autores/felix-maria-de-samaniego/  301
 /autores/felix-maria-samaniego   /autores/felix-maria-de-samaniego/  301
+
+# Slugs sin tildes (SEO, dic-2026): las tres URL con caracteres no ASCII
+# pasan a ASCII como el resto del sitio. Se listan la forma literal y la
+# codificada (%C3%A1…), con y sin barra final, para cubrir ambos casos.
+/autores/cayetano-fernández-cabello/  /autores/cayetano-fernandez-cabello/  301
+/autores/cayetano-fernández-cabello  /autores/cayetano-fernandez-cabello/  301
+/autores/cayetano-fern%C3%A1ndez-cabello/  /autores/cayetano-fernandez-cabello/  301
+/autores/cayetano-fern%C3%A1ndez-cabello  /autores/cayetano-fernandez-cabello/  301
+/entradas/por-qué-samaniego-dice-la-águila-y-no-el-águila/  /entradas/por-que-samaniego-dice-la-aguila-y-no-el-aguila/  301
+/entradas/por-qué-samaniego-dice-la-águila-y-no-el-águila  /entradas/por-que-samaniego-dice-la-aguila-y-no-el-aguila/  301
+/entradas/por-qu%C3%A9-samaniego-dice-la-%C3%A1guila-y-no-el-%C3%A1guila/  /entradas/por-que-samaniego-dice-la-aguila-y-no-el-aguila/  301
+/entradas/por-qu%C3%A9-samaniego-dice-la-%C3%A1guila-y-no-el-%C3%A1guila  /entradas/por-que-samaniego-dice-la-aguila-y-no-el-aguila/  301
+/fabulas/la-marquesa-desdeñosa/  /fabulas/la-marquesa-desdenosa/  301
+/fabulas/la-marquesa-desdeñosa  /fabulas/la-marquesa-desdenosa/  301
+/fabulas/la-marquesa-desde%C3%B1osa/  /fabulas/la-marquesa-desdenosa/  301
+/fabulas/la-marquesa-desde%C3%B1osa  /fabulas/la-marquesa-desdenosa/  301
