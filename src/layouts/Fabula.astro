@@ -24,6 +24,7 @@ import {
 
 import JsonLd from '../components/JsonLd.astro';
 import { buildFabulaJsonLd, buildBreadcrumbJsonLd } from '../utils/jsonld';
+import { tituloFabula, descripcionFabula } from '../utils/seo';
 
 type Props = CollectionEntry<'fabulas'>['data'] & {
 	id: string;
@@ -190,8 +191,8 @@ const breadcrumbLd = buildBreadcrumbJsonLd(
 <html lang="es">
 	<head>
 		<BaseHead
-			title={titulo}
-			description={resumen ?? titulo}
+			title={tituloFabula(titulo, autorEntry.id, autorNombre)}
+			description={descripcionFabula(titulo, resumen, moraleja, autorEntry.id, autorNombre)}
 			image={ilustracion}
 			imageAlt={ilustracion ? `Ilustración de "${titulo}"` : undefined}
 			type="article"

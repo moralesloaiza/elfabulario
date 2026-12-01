@@ -13,6 +13,7 @@ import JsonLd from '../components/JsonLd.astro';
 import OrnamentoTarjeta from '../components/ornaments/OrnamentoTarjeta.astro';
 import { buildAutorJsonLd, buildBreadcrumbJsonLd } from '../utils/jsonld';
 import { aRomano } from '../utils/romano';
+import { tituloAutor } from '../utils/seo';
 
 export interface FabulaFila {
 	id: string;
@@ -104,7 +105,7 @@ const breadcrumbLd = buildBreadcrumbJsonLd(
 <html lang="es">
 	<head>
 		<BaseHead
-			title={`${nombre} · El Fabulario`}
+			title={tituloAutor(autor.id, nombre, conteo)}
 			description={`Semblanza y fábulas de ${nombre} en El Fabulario.`}
 			image={imagen}
 			imageAlt={imagen ? `Retrato de ${nombre}` : undefined}
