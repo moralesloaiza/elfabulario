@@ -3,7 +3,7 @@ titulo: El labrador y la providencia
 resumen: La Providencia enseña a un labrador que cada cosa ocupa un lugar por una razón.
 fecha: 2012-05-19
 fecha_actualizada: 2026-05-12
-ilustracion: /src/assets/uploads/el-labrador-y-la-providencia.png
+ilustracion: /src/assets/uploads/pagès-sota-l’alzina-amb-una-gla-voladora.png
 borrador: false
 personajes:
   - labrador
@@ -15,8 +15,20 @@ autor: felix-maria-de-samaniego
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
+traduccion: false
 nota_curador: >-
-  El labrador y la providencia pertenece a las Fábulas morales de [Félix María de Samaniego](https://elfabulario.com/autores/felix-maria-de-samaniego/), libro quinto de la colección, fábula IV: un labrador descansa a la sombra de una encina y se pregunta por qué la Providencia coloca la humilde bellota en lo alto del árbol mientras deja calabazas y melones, mucho más pesados, esparcidos por el suelo; la respuesta le llega de inmediato cuando una bellota cae y le golpea la nariz, y el labrador comprende que si en su lugar hubiera caído un melón la lección habría sido bastante más dolorosa. El asunto recuerda de cerca a «Le Gland et la Citrouille» de La Fontaine, aunque no hay consenso documental sobre si Samaniego trabajó directamente sobre ese texto o sobre la misma tradición de cuento popular que también inspiró al fabulista francés.
+  El labrador y la providencia pertenece a las Fábulas morales de [Félix María
+  de Samaniego](https://elfabulario.com/autores/felix-maria-de-samaniego/),
+  libro quinto de la colección, fábula IV: un labrador descansa a la sombra de
+  una encina y se pregunta por qué la Providencia coloca la humilde bellota en
+  lo alto del árbol mientras deja calabazas y melones, mucho más pesados,
+  esparcidos por el suelo; la respuesta le llega de inmediato cuando una bellota
+  cae y le golpea la nariz, y el labrador comprende que si en su lugar hubiera
+  caído un melón la lección habría sido bastante más dolorosa. El asunto
+  recuerda de cerca a «Le Gland et la Citrouille» de La Fontaine, aunque no hay
+  consenso documental sobre si Samaniego trabajó directamente sobre ese texto o
+  sobre la misma tradición de cuento popular que también inspiró al fabulista
+  francés.
 
   ##### Glosario
 
@@ -50,7 +62,7 @@ Bien oportunamente.
 Al tiempo que esto dijo,
 Cayendo una bellota,
 Le pegó en las narices de improvisto:
-« Pardiez, prorrumpió entoces
+« Pardiez, prorrumpió entonces
 El labrador sencillo;
 Si lo que fué bellota
 Algún gordo melón hubiera sido
