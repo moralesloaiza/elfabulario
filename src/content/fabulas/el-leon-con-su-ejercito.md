@@ -3,7 +3,7 @@ titulo: El león con su ejército
 resumen: Un sabio león organiza su ejército y demuestra a todos que cada uno
   tiene lugar y oficio dentro del mismo.
 fecha: 2025-07-20
-fecha_actualizada: 2026-05-03
+fecha_actualizada: 2026-12-04
 ilustracion: /src/assets/uploads/el-león-con-su-ejército-3.2.png
 spotify_url: https://open.spotify.com/episode/67GIwunhcANRduRL40zy3l?si=t6tgEdPoTr-Bt1WFXLBm4w
 borrador: false
