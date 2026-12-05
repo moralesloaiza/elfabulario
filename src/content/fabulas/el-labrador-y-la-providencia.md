@@ -2,8 +2,9 @@
 titulo: El labrador y la Providencia
 resumen: La Providencia enseña a un labrador que cada cosa ocupa un lugar por una razón.
 fecha: 2012-05-19
-fecha_actualizada: 2026-05-12
+fecha_actualizada: 2026-12-04
 ilustracion: /src/assets/uploads/pagès-sota-l’alzina-amb-una-gla-voladora.png
+spotify_url: https://open.spotify.com/episode/0R8Z08R1UfLxB9vZZ85UL9?si=A-40CbgEQrqhgR8ib_qxcQ
 borrador: false
 personajes:
   - labrador
