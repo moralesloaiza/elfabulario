@@ -1,17 +1,20 @@
 ---
 titulo: El león enamorado
-resumen: >-
-  Un león enamorado de una zagala accede a que el padre, prudente, le lime los dientes y le corte las garras; desarmado, los perros del pastor lo matan.
+resumen: Un león enamorado de una zagala accede a que el padre, prudente, le
+  lime los dientes y le corte las garras; desarmado, los perros del pastor lo
+  matan.
 fecha: 2026-05-15
-ilustracion: /src/assets/uploads/el-leon-enamorado.png
+fecha_actualizada: 2026-12-04
+ilustracion: /src/assets/uploads/el-león-enamorado-3.2.png
+spotify_url: https://open.spotify.com/episode/524FWhs3sSGdsoeHxoVvjr?si=3U5W2JdJRyWCW0TLKFqCZQ
 borrador: false
-personajes: 
+personajes:
   - leon
   - oveja
   - cordero
   - perro
   - pastor
-temas: 
+temas:
   - necedad
   - engano
 forma: verso
@@ -20,8 +23,20 @@ autor: felix-maria-de-samaniego
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
+traduccion: false
 nota_curador: >-
-  El león enamorado recrea en las Fábulas morales de [Félix María de Samaniego](https://elfabulario.com/autores/felix-maria-de-samaniego/) una fábula de origen esópico registrada en el índice Perry con el número 140: un león enamorado de la hija de un labrador —en la versión de Samaniego, de una zagala hija de un pastor— pide su mano, y el padre, temeroso de negarse pero también de aceptar a una fiera como yerno, le propone limarle los dientes y cortarle las uñas para que su presencia ya no asuste a la joven; el león, cegado por el amor, accede, y una vez desarmado el pastor suelta sobre él a sus perros, que le dan muerte. La misma fábula fue narrada también por La Fontaine bajo el título Le Lion amoureux, y Samaniego cierra su versión con una advertencia directa a los amantes: que el amor, cuando ciega del todo, entrega a quien lo siente a su propio daño.
+  El león enamorado recrea en las Fábulas morales de [Félix María de
+  Samaniego](https://elfabulario.com/autores/felix-maria-de-samaniego/) una
+  fábula de origen esópico registrada en el índice Perry con el número 140: un
+  león enamorado de la hija de un labrador —en la versión de Samaniego, de una
+  zagala hija de un pastor— pide su mano, y el padre, temeroso de negarse pero
+  también de aceptar a una fiera como yerno, le propone limarle los dientes y
+  cortarle las uñas para que su presencia ya no asuste a la joven; el león,
+  cegado por el amor, accede, y una vez desarmado el pastor suelta sobre él a
+  sus perros, que le dan muerte. La misma fábula fue narrada también por La
+  Fontaine bajo el título Le Lion amoureux, y Samaniego cierra su versión con
+  una advertencia directa a los amantes: que el amor, cuando ciega del todo,
+  entrega a quien lo siente a su propio daño.
 
   ##### Glosario
 
