@@ -3,8 +3,9 @@ titulo: El león con su ejército
 resumen: Un sabio león organiza su ejército y demuestra a todos que cada uno
   tiene lugar y oficio dentro del mismo.
 fecha: 2025-07-20
-fecha_actualizada: 2026-05-03
-ilustracion: /src/assets/uploads/el-leon-con-su-ejercito.png
+fecha_actualizada: 2026-12-04
+ilustracion: /src/assets/uploads/el-león-con-su-ejército-3.2.png
+spotify_url: https://open.spotify.com/episode/67GIwunhcANRduRL40zy3l?si=t6tgEdPoTr-Bt1WFXLBm4w
 borrador: false
 personajes:
   - burro
@@ -24,8 +25,24 @@ autor: felix-maria-de-samaniego
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
+traduccion: false
 nota_curador: >-
-  El león con su ejército abre el libro segundo de las Fábulas morales de [Félix María de Samaniego](https://elfabulario.com/autores/felix-maria-de-samaniego/), precedida por una extensa dedicatoria en verso a Javier María de Munibe, conde de Peñaflorida y director de la Real Sociedad Bascongada de los Amigos del País, la institución ilustrada que había encargado al propio Samaniego la escritura de estas fábulas para el Real Seminario de Vergara. En el cuerpo de la pieza, un león organiza un ejército repartiendo tareas entre sus animales —el elefante como transporte, el oso en los asaltos, el mono como distracción, la zorra como estratega— y cuando alguien objeta que la liebre y el asno solo estorban por lentos y medrosos, el rey replica que a la liebre le dará oficio de correo y al asno el de trompeta, de modo que el ejército queda completo sin desechar a nadie. Samaniego cierra dirigiéndose de nuevo al conde para aplicarle la moraleja: así como el león encuentra empleo útil hasta para los más despreciados, ojalá los jefes de este mundo aprendan a no dejar a nadie ocioso.
+  El león con su ejército abre el libro segundo de las Fábulas morales de [Félix
+  María de
+  Samaniego](https://elfabulario.com/autores/felix-maria-de-samaniego/),
+  precedida por una extensa dedicatoria en verso a Javier María de Munibe, conde
+  de Peñaflorida y director de la Real Sociedad Bascongada de los Amigos del
+  País, la institución ilustrada que había encargado al propio Samaniego la
+  escritura de estas fábulas para el Real Seminario de Vergara. En el cuerpo de
+  la pieza, un león organiza un ejército repartiendo tareas entre sus animales
+  —el elefante como transporte, el oso en los asaltos, el mono como distracción,
+  la zorra como estratega— y cuando alguien objeta que la liebre y el asno solo
+  estorban por lentos y medrosos, el rey replica que a la liebre le dará oficio
+  de correo y al asno el de trompeta, de modo que el ejército queda completo sin
+  desechar a nadie. Samaniego cierra dirigiéndose de nuevo al conde para
+  aplicarle la moraleja: así como el león encuentra empleo útil hasta para los
+  más despreciados, ojalá los jefes de este mundo aprendan a no dejar a nadie
+  ocioso.
 
   ##### Glosario
 
