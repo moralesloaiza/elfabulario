@@ -4,8 +4,10 @@ resumen: Un león en sus últimos días recibe coces y dentelladas de los mismos
   animales que antes le rendían vasallaje; muere lamentando, sobre todo, la
   injuria del burro.
 fecha: 2026-05-15
-ilustracion: /src/assets/uploads/el-leon-envejecido.png
+fecha_actualizada: 2026-12-04
+ilustracion: /src/assets/uploads/el-león-envejecido-1.1.png
 foco: 50
+spotify_url: https://open.spotify.com/episode/6WcykmafoYhV3HWy5YTfiQ?si=RM-CvgZ6RXeuKqdBaNSLkQ
 borrador: false
 personajes:
   - leon
