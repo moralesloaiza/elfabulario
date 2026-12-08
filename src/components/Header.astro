@@ -162,6 +162,8 @@ import LogoMark from './LogoMark.astro';
 		text-decoration: none;
 		padding-block: var(--space-2xs);
 		border-bottom: var(--rule-medium) solid transparent;
+		/* Un rótulo nunca parte en dos líneas. */
+		white-space: nowrap;
 		transition: color var(--dur-base) var(--ease-standard),
 		            border-color var(--dur-base) var(--ease-standard);
 	}
@@ -172,6 +174,22 @@ import LogoMark from './LogoMark.astro';
 	.internal-links :global(a.active) {
 		border-bottom-color: var(--color-oro);
 		text-decoration: none;
+	}
+
+	/* ---------- Tableta estrecha: nav compacta ----------
+	   La fila completa (6 enlaces + lupa) necesita ~723px con el hueco y el
+	   tracking normales: entre 641 y 722px la lupa, y por debajo de 670px
+	   también «Acerca de», bajaban a una segunda fila. En esa franja se
+	   compactan el hueco entre ítems y el tracking de los rótulos en vez de
+	   quitar enlaces. Medido con Playwright en dic 2026. Si se añade o quita
+	   un enlace, recalibrar aquí. */
+	@media (min-width: 641px) and (max-width: 760px) {
+		.internal-links {
+			gap: var(--space-sm);
+		}
+		.internal-links :global(a) {
+			letter-spacing: 0.15em;
+		}
 	}
 
 	/* ============================================================
