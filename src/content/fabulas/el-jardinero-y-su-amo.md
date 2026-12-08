@@ -19,7 +19,7 @@ autor: tomas-de-iriarte
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
-traduccion: true
+traduccion: false
 nota_curador: >-
   El jardinero y su amo pertenece a las Fábulas literarias (1782) de [Tomás de
   Iriarte](https://elfabulario.com/autores/tomas-de-iriarte/), concretamente a

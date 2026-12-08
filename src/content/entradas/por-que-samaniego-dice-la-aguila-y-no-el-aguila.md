@@ -5,7 +5,7 @@ resumen: Un detalle que llama la atención en las fábulas de este autor españo
 ilustracion: /src/assets/uploads/felix-maria-de-samaniego.png
 borrador: false
 curador: Don Alejandro
-es_seudonimo: false
+es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
 tipo: bitacora
 fabula_referida: la-aguila-la-corneja-y-la-tortuga

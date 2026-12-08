@@ -17,7 +17,7 @@ autor: felix-maria-de-samaniego
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
-traduccion: true
+traduccion: false
 nota_curador: >-
   El asno sesudo adapta una fábula clásica de Fedro (Asinus ad senem pastorem,
   Fábulas I, 15), en la que un asno, advertido de la llegada del enemigo en
