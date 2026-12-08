@@ -10,6 +10,14 @@ backend:
   branch: main
   base_url: https://auth.elfabulario.com
   auth_endpoint: /auth
+  # Mensajes de commit (y títulos de PR) en castellano.
+  commit_messages:
+    create: "Crear {{collection}} «{{slug}}»"
+    update: "Actualizar {{collection}} «{{slug}}»"
+    delete: "Eliminar {{collection}} «{{slug}}»"
+    uploadMedia: "Subir «{{path}}»"
+    deleteMedia: "Eliminar «{{path}}»"
+    openAuthoring: "{{message}}"
 
 # URL pública del sitio (usada por el botón "Ver en directo")
 site_url: https://elfabulario.com
@@ -22,7 +30,9 @@ public_folder: "/src/assets/uploads"
 # Idioma de la interfaz del CMS
 locale: "es"
 
-# Las ediciones pasan por pull request antes de publicarse
+# Las ediciones pasan por pull request antes de publicarse. Imprescindible:
+# main está protegida y, sin este modo, Decap haría commits directos a main.
+# La pestaña «Flujo editorial» se oculta en index.html (sigue en /admin/#/workflow).
 publish_mode: editorial_workflow
 
 collections:
@@ -54,29 +64,121 @@ collections:
       - { label: "Forma", field: forma }
       - { label: "Tradición", field: tradicion }
     fields:
-      # --- Identidad de la fábula ---
-      - { name: "titulo", label: "Título", widget: "string" }
-      - { name: "resumen", label: "Resumen", widget: "text", required: false, hint: "1–2 frases que describan la fábula. Se usa en listados y RSS. Opcional." }
+      # --- Identidad ---
+      - { name: "titulo", label: "Título", widget: "string", hint: "Con mayúscula solo en la primera palabra y en los nombres propios." }
+      - name: "autor"
+        label: "Autor"
+        widget: "relation"
+        collection: "autores"
+        value_field: "{{slug}}"
+        search_fields: ["nombre"]
+        display_fields: ["nombre"]
+        hint: "Escritor original de la fábula. Escribe parte del nombre para buscarlo; si no aparece, crea antes su ficha en Autores."
+      # Traducción: «traduccion» es la casilla; el selector de traductor (widget
+      # propio en public/admin/panel.js) solo se muestra si está marcada y se
+      # vacía al desmarcarla. No añade campos.
+      - { name: "traduccion", label: "Es una traducción", widget: "boolean", default: false, hint: "Márcalo si la fábula es una traducción al castellano. Cambia la nota a «Nota del traductor», el crédito de cierre, y la incluye en /traducciones/." }
+      - name: "traductor"
+        label: "Traductor"
+        widget: "traductor"
+        collection: "autores"
+        value_field: "{{slug}}"
+        search_fields: ["nombre"]
+        display_fields: ["nombre"]
+        required: false
+        hint: "Ficha del traductor en Autores (enlaza a su página). Si se deja vacío, se acredita al curador."
       - { name: "fecha", label: "Fecha de publicación", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { name: "fecha_actualizada", label: "Fecha de última actualización", widget: "datetime", required: false, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { name: "ilustracion", label: "Ilustración", widget: "image", required: false, hint: "Proporción recomendada 3:2, mínimo 1200×800." }
-      - { name: "foco", label: "Foco de la ilustración (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal de la ilustración se ve en la cabecera. 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 8. Súbelo si la cabecera deja demasiado aire arriba; bájalo si corta lo importante." }
-      - { name: "credito_ilustracion", label: "Crédito de la ilustración", widget: "string", required: false, hint: "Autoría de la ilustración, si procede. Aparece en la línea de metadatos de la ficha (\"Ilustración de …\"). Déjalo vacío si es una ilustración propia sin crédito externo." }
-      - { name: "spotify_url", label: "Enlace Spotify", widget: "string", required: false, hint: "URL de la narración/declamación en Spotify (track o episodio de podcast)." }
-      - { name: "borrador", label: "Borrador (no se publica todavía)", widget: "boolean", default: false }
+      - { name: "fecha_actualizada", label: "Fecha de actualización", widget: "datetime", required: false, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, hint: "Solo al corregir una fábula ya publicada." }
+      - { name: "borrador", label: "Borrador", widget: "boolean", default: true, hint: "Desmárcalo para que la fábula se publique en el sitio." }
 
-      # --- Taxonomía ---
-      # Cuatro campos que sustituyen al antiguo `etiquetas`. Listas cerradas:
-      # los colaboradores eligen de un dropdown, no escriben libre. El humano
-      # genérico no se etiqueta (queda implícito); solo se etiquetan roles
-      # humanos específicos (rey, cazador, abogado, etc.).
+      # --- Texto ---
+      - { name: "body", label: "Texto de la fábula", widget: "markdown", hint: "En verso: un salto de línea es un verso nuevo; una línea en blanco, una estrofa nueva. Moraleja narrada aparte: envuelta en ***…***, tras una línea en blanco." }
+      - { name: "moraleja", label: "Moraleja destacada", widget: "text", required: false, hint: "Opcional. Se muestra en una caja aparte tras el texto. Déjala vacía si la moraleja ya está en el texto." }
+      - { name: "resumen", label: "Resumen", widget: "text", required: false, hint: "Una o dos frases sobre de qué trata la fábula. Es la descripción que ven Google y quien recibe el enlace (precedida de «Fábula de [Autor].»), y aparece en listados, portada y RSS." }
+
+      # --- Catalogación ---
+      - name: "forma"
+        label: "Forma"
+        widget: "select"
+        required: true
+        default: "prosa"
+        hint: "Verso o prosa."
+        options:
+          - { label: "Prosa", value: "prosa" }
+          - { label: "Verso", value: "verso" }
+      - name: "tradicion"
+        label: "Tradición"
+        widget: "select"
+        required: false
+        hint: "Tradición fabulística. Samaniego e Iriarte: hispánica (por la versión en verso castellano, no por el origen esópico)."
+        options:
+          - { label: "Budista", value: "budista" }
+          - { label: "Esópica", value: "esopica" }
+          - { label: "Hispánica", value: "hispanica" }
+          - { label: "Italiana", value: "italiana" }
+          - { label: "Oriental", value: "oriental" }
+          - { label: "Popular", value: "popular" }
+          - { label: "Talmúdica", value: "talmudica" }
+      - name: "temas"
+        label: "Temas"
+        widget: "select"
+        multiple: true
+        required: true
+        min: 1
+        hint: "Moralejas y motivos centrales. Al menos uno. «Crítica literaria» cuando la lección trata del oficio de escribir."
+        options:
+          - { label: "Adulación", value: "adulacion" }
+          - { label: "Amistad", value: "amistad" }
+          - { label: "Astucia", value: "astucia" }
+          - { label: "Cobardía", value: "cobardia" }
+          - { label: "Codicia", value: "codicia" }
+          - { label: "Crítica literaria", value: "critica-literaria" }
+          - { label: "Crítica social", value: "critica-social" }
+          - { label: "Engaño", value: "engano" }
+          - { label: "Envidia", value: "envidia" }
+          - { label: "Esperanza", value: "esperanza" }
+          - { label: "Generosidad", value: "generosidad" }
+          - { label: "Guerra", value: "guerra" }
+          - { label: "Gula", value: "gula" }
+          - { label: "Hambre", value: "hambre" }
+          - { label: "Hipocresía", value: "hipocresia" }
+          - { label: "Humildad", value: "humildad" }
+          - { label: "Ingratitud", value: "ingratitud" }
+          - { label: "Inocencia", value: "inocencia" }
+          - { label: "Ironía", value: "ironia" }
+          - { label: "Justicia", value: "justicia" }
+          - { label: "Lealtad", value: "lealtad" }
+          - { label: "Libertad", value: "libertad" }
+          - { label: "Maldad", value: "maldad" }
+          - { label: "Mar", value: "mar" }
+          - { label: "Mentira", value: "mentira" }
+          - { label: "Miedo", value: "miedo" }
+          - { label: "Muerte", value: "muerte" }
+          - { label: "Naturaleza", value: "naturaleza" }
+          - { label: "Necedad", value: "necedad" }
+          - { label: "Pereza", value: "pereza" }
+          - { label: "Piedad", value: "piedad" }
+          - { label: "Pobreza", value: "pobreza" }
+          - { label: "Poder", value: "poder" }
+          - { label: "Prudencia", value: "prudencia" }
+          - { label: "Riqueza", value: "riqueza" }
+          - { label: "Sabiduría", value: "sabiduria" }
+          - { label: "Soberbia", value: "soberbia" }
+          - { label: "Trabajo", value: "trabajo" }
+          - { label: "Traición", value: "traicion" }
+          - { label: "Trampa", value: "trampa" }
+          - { label: "Valentía", value: "valentia" }
+          - { label: "Vanidad", value: "vanidad" }
+          - { label: "Vejez", value: "vejez" }
+          - { label: "Venganza", value: "venganza" }
+          - { label: "Verdad", value: "verdad" }
       - name: "personajes"
         label: "Personajes"
         widget: "select"
         multiple: true
         required: false
         default: []
-        hint: "Animales, roles humanos o entidades míticas que protagonizan la fábula. El humano genérico no se etiqueta."
+        hint: "Animales, plantas, objetos, roles humanos o entidades míticas que protagonizan la fábula. No se etiquetan el humano genérico ni las figuras del marco (lector, escritor)."
         options:
           # Animales
           - { label: "Abeja", value: "abeja" }
@@ -270,115 +372,29 @@ collections:
           - { label: "Muerte", value: "muerte" }
           - { label: "Visión", value: "vision" }
           - { label: "Zeus", value: "zeus" }
+      # --- Ilustración y audio ---
+      - { name: "ilustracion", label: "Ilustración", widget: "image", required: false, hint: "Proporción 3:2, mínimo 1200×800." }
+      - { name: "foco", label: "Foco de la ilustración (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal de la imagen se ve en la cabecera: 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 8. Súbelo si sobra aire arriba; bájalo si corta lo importante." }
+      - { name: "credito_ilustracion", label: "Crédito de la ilustración", widget: "string", required: false, hint: "Solo si la ilustración tiene autoría externa. Aparece como «Ilustración de …». Vacío para las ilustraciones propias." }
+      - { name: "spotify_url", label: "Enlace de Spotify", widget: "string", required: false, hint: "URL del episodio narrado en Spotify." }
 
-      - name: "temas"
-        label: "Temas"
+      # --- Nota ---
+      - { name: "nota_curador", label: "Nota del curador", widget: "markdown", required: false, hint: "Sección aparte tras la fábula (en traducciones, «Nota del traductor»). Glosario al final, tras «##### Glosario», con entradas numeradas «**Término:** definición»." }
+
+      # --- Firma ---
+      # Don Alejandro: seudónimo sí y nombre real «Alejandro Morales Loaiza».
+      # Fuente externa (texto ajeno reproducido literal) o firma con nombre
+      # real: seudónimo no y nombre real vacío. La compilación rechaza
+      # combinaciones incoherentes (revisarFirma en src/content.config.ts).
+      # Para añadir un curador o una fuente, súmalo a la lista de opciones.
+      - name: "curador"
+        label: "Curador o fuente (firma pública)"
         widget: "select"
-        multiple: true
-        required: true
-        min: 1
-        hint: "Moralejas y motivos centrales. Al menos uno."
-        options:
-          - { label: "Adulación", value: "adulacion" }
-          - { label: "Amistad", value: "amistad" }
-          - { label: "Astucia", value: "astucia" }
-          - { label: "Cobardía", value: "cobardia" }
-          - { label: "Codicia", value: "codicia" }
-          - { label: "Crítica literaria", value: "critica-literaria" }
-          - { label: "Crítica social", value: "critica-social" }
-          - { label: "Engaño", value: "engano" }
-          - { label: "Envidia", value: "envidia" }
-          - { label: "Esperanza", value: "esperanza" }
-          - { label: "Generosidad", value: "generosidad" }
-          - { label: "Guerra", value: "guerra" }
-          - { label: "Gula", value: "gula" }
-          - { label: "Hambre", value: "hambre" }
-          - { label: "Hipocresía", value: "hipocresia" }
-          - { label: "Humildad", value: "humildad" }
-          - { label: "Ingratitud", value: "ingratitud" }
-          - { label: "Inocencia", value: "inocencia" }
-          - { label: "Ironía", value: "ironia" }
-          - { label: "Justicia", value: "justicia" }
-          - { label: "Lealtad", value: "lealtad" }
-          - { label: "Libertad", value: "libertad" }
-          - { label: "Maldad", value: "maldad" }
-          - { label: "Mar", value: "mar" }
-          - { label: "Mentira", value: "mentira" }
-          - { label: "Miedo", value: "miedo" }
-          - { label: "Muerte", value: "muerte" }
-          - { label: "Naturaleza", value: "naturaleza" }
-          - { label: "Necedad", value: "necedad" }
-          - { label: "Pereza", value: "pereza" }
-          - { label: "Piedad", value: "piedad" }
-          - { label: "Pobreza", value: "pobreza" }
-          - { label: "Poder", value: "poder" }
-          - { label: "Prudencia", value: "prudencia" }
-          - { label: "Riqueza", value: "riqueza" }
-          - { label: "Sabiduría", value: "sabiduria" }
-          - { label: "Soberbia", value: "soberbia" }
-          - { label: "Trabajo", value: "trabajo" }
-          - { label: "Traición", value: "traicion" }
-          - { label: "Trampa", value: "trampa" }
-          - { label: "Valentía", value: "valentia" }
-          - { label: "Vanidad", value: "vanidad" }
-          - { label: "Vejez", value: "vejez" }
-          - { label: "Venganza", value: "venganza" }
-          - { label: "Verdad", value: "verdad" }
-
-      - name: "forma"
-        label: "Forma"
-        widget: "select"
-        required: true
-        default: "prosa"
-        options:
-          - { label: "Prosa", value: "prosa" }
-          - { label: "Verso", value: "verso" }
-
-      - name: "tradicion"
-        label: "Tradición"
-        widget: "select"
-        required: false
-        hint: "Tradición fabulística de origen. Opcional."
-        options:
-          - { label: "Budista", value: "budista" }
-          - { label: "Esópica", value: "esopica" }
-          - { label: "Hispánica", value: "hispanica" }
-          - { label: "Italiana", value: "italiana" }
-          - { label: "Oriental", value: "oriental" }
-          - { label: "Popular", value: "popular" }
-          - { label: "Talmúdica", value: "talmudica" }
-
-      # --- Autor (referencia a la colección de autores) ---
-      - name: "autor"
-        label: "Autor"
-        widget: "relation"
-        collection: "autores"
-        value_field: "{{slug}}"
-        search_fields: ["nombre"]
-        display_fields: ["nombre"]
-        hint: "Escritor original de la fábula. Selecciona del listado."
-
-      # --- Curador (quien publica) ---
-      - { name: "curador", label: "Curador (firma pública)", widget: "string", hint: "Nombre real o seudónimo de quien publica la entrada en el blog." }
-      - { name: "es_seudonimo", label: "¿La firma del curador es un seudónimo?", widget: "boolean", default: false }
-      - { name: "nombre_real", label: "Nombre real del curador (privado)", widget: "string", required: false, hint: "Solo para registros internos. No se publica." }
-
-      # --- Traducción ---
-      - { name: "traduccion", label: "¿Es una traducción?", widget: "boolean", default: false, hint: "Actívalo si la fábula es una traducción al español. Cambia la nota y el crédito de cierre, y la incluye en /traducciones/." }
-      - name: "traductor"
-        label: "Traductor (ficha de colaborador)"
-        widget: "relation"
-        collection: "autores"
-        value_field: "{{slug}}"
-        search_fields: ["nombre"]
-        display_fields: ["nombre"]
-        required: false
-        hint: "Opcional. Si el traductor tiene ficha en Autores, selecciónala para enlazar a su página. Si se deja vacío, se acredita con el nombre del curador."
-
-      # --- Cuerpo, moraleja y nota ---
-      - { name: "body", label: "Cuerpo de la fábula", widget: "markdown" }
-      - { name: "moraleja", label: "Moraleja destacada", widget: "text", required: false, hint: "Opcional. Si la rellenas, se muestra en una caja aparte con filete oro tras el cuerpo. Déjala vacía si la moraleja ya está dentro del cuerpo." }
-      - { name: "nota_curador", label: "Nota del curador", widget: "markdown", required: false, hint: "Comentarios adicionales del curador. Aparece como sección aparte tras la fábula." }
+        default: "Don Alejandro"
+        options: ["Don Alejandro", "El autor"]
+        hint: "Se muestra como «por …». «El autor» para un texto propio que firma su autor. Para un texto ajeno reproducido literal, su fuente (hay que añadirla antes a esta lista en la configuración del panel)."
+      - { name: "es_seudonimo", label: "¿La firma es un seudónimo?", widget: "boolean", default: true, hint: "Don Alejandro: sí. El autor o una fuente: no." }
+      - { name: "nombre_real", label: "Nombre real (privado)", widget: "string", required: false, default: "Alejandro Morales Loaiza", hint: "Identidad legal de quien firma con seudónimo; no se muestra en la página. Don Alejandro: «Alejandro Morales Loaiza». El autor o una fuente: vacío." }
 
   - name: "entradas"
     label: "Entradas"
@@ -402,43 +418,53 @@ collections:
       - { label: "Estado", field: borrador }
     fields:
       # --- Identidad ---
-      - { name: "titulo", label: "Título", widget: "string" }
-      - { name: "fecha", label: "Fecha de publicación", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { name: "resumen", label: "Resumen", widget: "text", required: false }
-      - { name: "ilustracion", label: "Ilustración", widget: "image", required: false }
-      - { name: "foco", label: "Foco de la ilustración (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal de la ilustración se ve en la cabecera. 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 8. Súbelo si la cabecera deja demasiado aire arriba; bájalo si corta lo importante." }
-      - { name: "borrador", label: "Borrador", widget: "boolean", default: false }
-
-      # --- Firma del curador ---
-      - { name: "curador", label: "Curador (firma pública)", widget: "string" }
-      - { name: "es_seudonimo", label: "¿La firma es un seudónimo?", widget: "boolean", default: false }
-      - { name: "nombre_real", label: "Nombre real (privado)", widget: "string", required: false }
-
-      # --- Discriminador de formato ---
+      - { name: "titulo", label: "Título", widget: "string", hint: "En bitácora, el título es una pregunta." }
       - name: "tipo"
         label: "Tipo de entrada"
         widget: "select"
         required: true
         default: "bitacora"
-        hint: "Bitácora = entrada editorial regular. Correspondencia = carta de un lector con réplica."
+        hint: "Bitácora: ensayo breve o anuncio. Correspondencia: carta de un lector con su respuesta."
         options:
           - { label: "Bitácora", value: "bitacora" }
           - { label: "Correspondencia (carta)", value: "correspondencia" }
+      - { name: "fecha", label: "Fecha de publicación", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: "borrador", label: "Borrador", widget: "boolean", default: true, hint: "Desmárcalo para que la entrada se publique en el sitio." }
 
-      # --- Campos exclusivos de correspondencia (rellenar solo si Tipo = Correspondencia) ---
-      - { name: "remitente", label: "Remitente", widget: "string", required: false, hint: "Solo correspondencia. Nombre publicable del autor de la carta; usa 'Un lector' para cartas anónimas. Obligatorio si Tipo = Correspondencia." }
+      # --- Texto ---
+      - { name: "body", label: "Texto", widget: "markdown", hint: "En correspondencia, usa «## Carta» y «## Respuesta» como encabezados de las dos partes." }
+      - { name: "resumen", label: "Resumen", widget: "text", required: false, hint: "Una o dos frases. Es la descripción que ven Google y quien recibe el enlace, y el texto de portada." }
+
+      # --- Solo correspondencia ---
+      - { name: "remitente", label: "Remitente", widget: "string", required: false, hint: "Solo correspondencia (obligatorio en ese caso). Nombre publicable de quien escribe; «Un lector» si es anónima." }
       - name: "fabula_referida"
-        label: "Fábula referida"
+        label: "Fábula de la que habla"
         widget: "relation"
         collection: "fabulas"
         value_field: "{{slug}}"
         search_fields: ["titulo"]
         display_fields: ["titulo"]
         required: false
-        hint: "Solo correspondencia. Si la carta discute una fábula concreta, selecciónala."
+        hint: "Opcional. Si la entrada trata de una fábula concreta, elígela."
 
-      # --- Cuerpo ---
-      - { name: "body", label: "Cuerpo", widget: "markdown", hint: "Para correspondencia: usa '## Carta' y '## Respuesta' como encabezados de las dos secciones." }
+      # --- Ilustración ---
+      - { name: "ilustracion", label: "Ilustración", widget: "image", required: false, hint: "Proporción 3:2, mínimo 1200×800." }
+      - { name: "foco", label: "Foco de la ilustración (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal de la imagen se ve en la cabecera: 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 8. Súbelo si sobra aire arriba; bájalo si corta lo importante." }
+
+      # --- Firma ---
+      # Don Alejandro: seudónimo sí y nombre real «Alejandro Morales Loaiza».
+      # Fuente externa (texto ajeno reproducido literal) o firma con nombre
+      # real: seudónimo no y nombre real vacío. La compilación rechaza
+      # combinaciones incoherentes (revisarFirma en src/content.config.ts).
+      # Para añadir un curador o una fuente, súmalo a la lista de opciones.
+      - name: "curador"
+        label: "Curador o fuente (firma pública)"
+        widget: "select"
+        default: "Don Alejandro"
+        options: ["Don Alejandro", "El autor"]
+        hint: "Se muestra como «por …». «El autor» para un texto propio que firma su autor. Para un texto ajeno reproducido literal, su fuente (hay que añadirla antes a esta lista en la configuración del panel)."
+      - { name: "es_seudonimo", label: "¿La firma es un seudónimo?", widget: "boolean", default: true, hint: "Don Alejandro: sí. El autor o una fuente: no." }
+      - { name: "nombre_real", label: "Nombre real (privado)", widget: "string", required: false, default: "Alejandro Morales Loaiza", hint: "Identidad legal de quien firma con seudónimo; no se muestra en la página. Don Alejandro: «Alejandro Morales Loaiza». El autor o una fuente: vacío." }
 
   - name: "autores"
     label: "Autores"
@@ -459,27 +485,33 @@ collections:
       - { label: "Tipo", field: tipo }
     fields:
       # --- Identidad ---
-      - { name: "nombre", label: "Nombre", widget: "string", hint: "Nombre completo tal como debe mostrarse en el sitio." }
+      - { name: "nombre", label: "Nombre", widget: "string", hint: "Nombre completo tal como se muestra en el sitio. Cambiarlo no rompe enlaces: la clave es el nombre del archivo." }
       - name: "tipo"
-        label: "Tipo"
+        label: "Tipo de autor"
         widget: "select"
         required: true
         default: "clasico"
+        hint: "Clásico: autor de las fábulas del catálogo. Colaborador: quien traduce o participa en El Fabulario."
         options:
           - { label: "Clásico", value: "clasico" }
           - { label: "Colaborador", value: "colaborador" }
-      - { name: "imagen", label: "Retrato / ilustración", widget: "image", required: false, hint: "Imagen del autor. Proporción 1:1 preferida; 3:2 también funciona." }
-      - { name: "foco", label: "Foco del retrato (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal del retrato se ve en la cabecera de su ficha (y en la portada, si es el destacado). 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 15." }
-      - { name: "glosa", label: "Glosa (una línea)", widget: "string", required: false, hint: "Síntesis de una sola frase que aparece bajo el nombre en el índice de autores. Ej.: 'El esclavo frigio a quien la tradición atribuye el origen del género.'" }
+      - { name: "glosa", label: "Glosa (una línea)", widget: "string", required: false, hint: "Una sola frase bajo el nombre en el índice de autores. Ej.: «El esclavo frigio a quien la tradición atribuye el origen del género.»" }
 
       # --- Datos biográficos ---
       - { name: "nacionalidad", label: "Nacionalidad", widget: "string", required: false }
       - { name: "nacimiento", label: "Año de nacimiento", widget: "number", required: false, value_type: "int", min: 0, max: 2100 }
       - { name: "muerte", label: "Año de muerte", widget: "number", required: false, value_type: "int", min: 0, max: 2100 }
-      - { name: "siglo", label: "Siglo (texto libre)", widget: "string", required: false, hint: "Opcional. Útil cuando no se conocen fechas exactas (p.ej., 'siglo VI a. C.')." }
+      - { name: "siglo", label: "Siglo", widget: "string", required: false, hint: "Solo si no se conocen las fechas exactas (p. ej., «siglo VI a. C.»)." }
 
-      # --- Identidad real y enlaces (sobre todo para colaboradores) ---
-      - { name: "nombre_real", label: "Nombre real (privado)", widget: "string", required: false, hint: "Solo para registros internos cuando 'nombre' es un seudónimo." }
+      # --- Semblanza ---
+      - { name: "body", label: "Semblanza", widget: "markdown", hint: "Biografía (clásicos) o reseña (colaboradores)." }
+
+      # --- Retrato ---
+      - { name: "imagen", label: "Retrato", widget: "image", required: false, hint: "Proporción 1:1 preferida; 3:2 también funciona." }
+      - { name: "foco", label: "Foco del retrato (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal del retrato se ve en la cabecera de su ficha (y en la portada, si es el destacado): 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 15." }
+
+      # --- Colaboradores ---
+      - { name: "nombre_real", label: "Nombre real (privado)", widget: "string", required: false, hint: "Solo si «Nombre» es un seudónimo. No se muestra." }
       - { name: "github_username", label: "Usuario de GitHub", widget: "string", required: false }
       - name: "enlaces"
         label: "Enlaces"
@@ -490,8 +522,9 @@ collections:
           - { name: "etiqueta", label: "Etiqueta", widget: "string" }
           - { name: "url", label: "URL", widget: "string", pattern: ['^https?://', 'Debe empezar con http:// o https://'] }
 
-      # --- Bio / reseña ---
-      - { name: "body", label: "Bio / reseña", widget: "markdown", hint: "Texto biográfico (para clásicos) o reseña personal (para colaboradores)." }
+      # Los campos descripcion, sameAs, lugar_nacimiento y lugar_muerte (JSON-LD)
+      # no están en el panel: se editan por Git. ¡Ojo! Guardar desde el panel una
+      # ficha que los tenga puede borrarlos.
 
   - name: "destacado"
     label: "Destacado de la home"

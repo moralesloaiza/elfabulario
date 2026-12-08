@@ -29,6 +29,43 @@ const optionalFoco = z.preprocess(
 	z.coerce.number().min(0).max(100).optional(),
 );
 
+// Firma del curador: tres campos que deben concordar.
+//   - Don Alejandro firma con seudónimo y su nombre real es fijo.
+//   - Quien no firma con seudónimo («El autor», una fuente externa o un
+//     curador con su nombre real) no lleva nombre real: así nunca se expone
+//     en los datos estructurados un nombre ajeno al texto.
+// El panel no puede rellenar estos campos solo, así que la compilación
+// rechaza combinaciones incoherentes.
+const CURADOR_PRINCIPAL = 'Don Alejandro';
+const NOMBRE_REAL_PRINCIPAL = 'Alejandro Morales Loaiza';
+
+type Firma = { curador: string; es_seudonimo: boolean; nombre_real?: string };
+
+function revisarFirma(data: Firma, ctx: z.RefinementCtx) {
+	if (data.curador === CURADOR_PRINCIPAL) {
+		if (!data.es_seudonimo) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				path: ['es_seudonimo'],
+				message: `«${CURADOR_PRINCIPAL}» es un seudónimo: es_seudonimo debe ser true.`,
+			});
+		}
+		if (data.nombre_real !== NOMBRE_REAL_PRINCIPAL) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				path: ['nombre_real'],
+				message: `Con curador «${CURADOR_PRINCIPAL}», nombre_real debe ser exactamente «${NOMBRE_REAL_PRINCIPAL}».`,
+			});
+		}
+	} else if (!data.es_seudonimo && data.nombre_real) {
+		ctx.addIssue({
+			code: z.ZodIssueCode.custom,
+			path: ['nombre_real'],
+			message: `La firma «${data.curador}» no es un seudónimo: deja nombre_real vacío.`,
+		});
+	}
+}
+
 // Los slugs válidos de la taxonomía viven en src/utils/taxonomia.ts.
 // Ese módulo es la fuente única de verdad: arrays de slugs + mapas de
 // display + bases de URL. DEBE mantenerse sincronizado a mano con los
@@ -76,7 +113,7 @@ const fabulas = defineCollection({
 			// --- Curador (quien publica en el blog; puede usar seudónimo) ---
 			curador: z.string(),
 			es_seudonimo: z.boolean().default(false),
-			nombre_real: z.string().optional(),
+			nombre_real: optionalString,
 
 			// --- Traducción (opcional) ---
 			// Cuando `traduccion: true`, la ficha se presenta como traducción:
@@ -90,7 +127,7 @@ const fabulas = defineCollection({
 
 			// --- Extra ---
 			nota_curador: z.string().optional(),
-		}),
+		}).superRefine(revisarFirma),
 });
 
 // Colección de entradas: bitácora del blog (anuncios, hitos, biografías de
@@ -111,7 +148,7 @@ const entradas = defineCollection({
 
 			curador: z.string(),
 			es_seudonimo: z.boolean().default(false),
-			nombre_real: z.string().optional(),
+			nombre_real: optionalString,
 
 			// --- Discriminador de formato ---
 			// 'bitacora':       entrada editorial regular (anuncios, hitos, bios).
@@ -138,7 +175,8 @@ const entradas = defineCollection({
 					"Las entradas con tipo='correspondencia' requieren `remitente`. Usa 'Un lector' para cartas anónimas.",
 				path: ['remitente'],
 			},
-		),
+		)
+		.superRefine(revisarFirma),
 });
 
 // Colección de autores: una entrada por autor (clásico o colaborador).
