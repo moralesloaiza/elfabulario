@@ -19,6 +19,8 @@ autor: jean-de-la-fontaine
 curador: Don Alejandro
 es_seudonimo: true
 nombre_real: Alejandro Morales Loaiza
+traduccion: true
+traductor: alejandro-de-morales-y-loaiza
 nota_curador: >-
   Traducción de la versión francesa original de *Jean de La Fontaine* publicada
   en *El tesoro de la juventud o Enciclopedia de conocimientos*, de Editorial
