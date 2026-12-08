@@ -1,0 +1,46 @@
+{
+  "valores": [
+    {
+      "slug": "budista",
+      "nombre": "Budista",
+      "definicion": "Relatos de raíz budista, como los Jatakas.",
+      "revisar": true
+    },
+    {
+      "slug": "esopica",
+      "nombre": "Esópica",
+      "definicion": "Fábulas de Esopo y su tradición grecolatina, y las versiones que la siguen de cerca, como las de La Fontaine.",
+      "revisar": true
+    },
+    {
+      "slug": "hispanica",
+      "nombre": "Hispánica",
+      "definicion": "Fábula escrita en castellano (Samaniego, Iriarte y sus continuadores), aunque adapte asuntos esópicos.",
+      "revisar": true
+    },
+    {
+      "slug": "italiana",
+      "nombre": "Italiana",
+      "definicion": "Fábulas de la tradición italiana, como las de Leonardo da Vinci.",
+      "revisar": true
+    },
+    {
+      "slug": "oriental",
+      "nombre": "Oriental",
+      "definicion": "Fábulas de la India, Persia y el mundo árabe, como el Panchatantra o el Calila e Dimna.",
+      "revisar": true
+    },
+    {
+      "slug": "popular",
+      "nombre": "Popular",
+      "definicion": "Fábulas de raíz popular, de transmisión oral o escritas en su tono y lenguaje.",
+      "revisar": true
+    },
+    {
+      "slug": "talmudica",
+      "nombre": "Talmúdica",
+      "definicion": "Fábulas y parábolas del Talmud y la tradición rabínica.",
+      "revisar": true
+    }
+  ]
+}
