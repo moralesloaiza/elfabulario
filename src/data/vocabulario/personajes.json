@@ -1,0 +1,1306 @@
+{
+  "valores": [
+    {
+      "slug": "abeja",
+      "nombre": "Abeja",
+      "grupo": "Animales",
+      "definicion": "Insecto que vive en colmenas y produce miel y cera.",
+      "revisar": true
+    },
+    {
+      "slug": "aguila",
+      "nombre": "Águila",
+      "grupo": "Animales",
+      "definicion": "Ave rapaz de gran tamaño y vista aguda; en la fábula, símbolo de poder.",
+      "revisar": true
+    },
+    {
+      "slug": "arana",
+      "nombre": "Araña",
+      "grupo": "Animales",
+      "definicion": "Animal de ocho patas que teje telas para cazar insectos.",
+      "revisar": true
+    },
+    {
+      "slug": "ardilla",
+      "nombre": "Ardilla",
+      "grupo": "Animales",
+      "definicion": "Pequeño roedor de cola espesa que vive en los árboles.",
+      "revisar": true
+    },
+    {
+      "slug": "avestruz",
+      "nombre": "Avestruz",
+      "grupo": "Animales",
+      "definicion": "La mayor de las aves; corre muy rápido, pero no vuela.",
+      "revisar": true
+    },
+    {
+      "slug": "avispa",
+      "nombre": "Avispa",
+      "grupo": "Animales",
+      "definicion": "Insecto parecido a la abeja, con aguijón y picadura dolorosa.",
+      "revisar": true
+    },
+    {
+      "slug": "avutarda",
+      "nombre": "Avutarda",
+      "grupo": "Animales",
+      "definicion": "Ave grande y pesada de los campos de cereal, de vuelo bajo.",
+      "revisar": true
+    },
+    {
+      "slug": "buey",
+      "nombre": "Buey",
+      "grupo": "Animales",
+      "definicion": "Toro castrado que se usa como animal de tiro y labranza.",
+      "revisar": true
+    },
+    {
+      "slug": "buho",
+      "nombre": "Búho",
+      "grupo": "Animales",
+      "definicion": "Ave rapaz nocturna con penachos de plumas a modo de orejas.",
+      "revisar": true
+    },
+    {
+      "slug": "burro",
+      "nombre": "Burro",
+      "grupo": "Animales",
+      "definicion": "Asno; animal de carga, tenido por paciente y terco.",
+      "revisar": true
+    },
+    {
+      "slug": "caballo",
+      "nombre": "Caballo",
+      "grupo": "Animales",
+      "definicion": "Mamífero doméstico usado para montar, tirar y trabajar.",
+      "revisar": true
+    },
+    {
+      "slug": "cabra",
+      "nombre": "Cabra",
+      "grupo": "Animales",
+      "definicion": "Rumiante doméstico ágil, que trepa por riscos y da leche.",
+      "revisar": true
+    },
+    {
+      "slug": "camello",
+      "nombre": "Camello",
+      "grupo": "Animales",
+      "definicion": "Rumiante de los desiertos con jorobas que almacenan grasa.",
+      "revisar": true
+    },
+    {
+      "slug": "cangrejo",
+      "nombre": "Cangrejo",
+      "grupo": "Animales",
+      "definicion": "Crustáceo con pinzas que camina de lado.",
+      "revisar": true
+    },
+    {
+      "slug": "caracol",
+      "nombre": "Caracol",
+      "grupo": "Animales",
+      "definicion": "Molusco lento que lleva a cuestas su concha.",
+      "revisar": true
+    },
+    {
+      "slug": "carnero",
+      "nombre": "Carnero",
+      "grupo": "Animales",
+      "definicion": "Macho de la oveja, de cuernos enroscados.",
+      "revisar": true
+    },
+    {
+      "slug": "cerdo",
+      "nombre": "Cerdo",
+      "grupo": "Animales",
+      "definicion": "Mamífero doméstico criado por su carne; también cochino o puerco.",
+      "revisar": true
+    },
+    {
+      "slug": "chivo",
+      "nombre": "Chivo",
+      "grupo": "Animales",
+      "definicion": "Cría macho de la cabra.",
+      "revisar": true
+    },
+    {
+      "slug": "ciervo",
+      "nombre": "Ciervo",
+      "grupo": "Animales",
+      "definicion": "Mamífero rumiante del bosque; el macho tiene grandes cuernas.",
+      "revisar": true
+    },
+    {
+      "slug": "cigarra",
+      "nombre": "Cigarra",
+      "grupo": "Animales",
+      "definicion": "Insecto que canta con un chirrido continuo en verano.",
+      "revisar": true
+    },
+    {
+      "slug": "cigarron",
+      "nombre": "Cigarrón",
+      "grupo": "Animales",
+      "definicion": "Insecto saltador grande, parecido al saltamontes.",
+      "revisar": true
+    },
+    {
+      "slug": "ciguena",
+      "nombre": "Cigüeña",
+      "grupo": "Animales",
+      "definicion": "Ave zancuda de patas y pico largos que anida en torres.",
+      "revisar": true
+    },
+    {
+      "slug": "cisne",
+      "nombre": "Cisne",
+      "grupo": "Animales",
+      "definicion": "Ave acuática de cuello largo y plumaje blanco, símbolo de elegancia.",
+      "revisar": true
+    },
+    {
+      "slug": "cocodrilo",
+      "nombre": "Cocodrilo",
+      "grupo": "Animales",
+      "definicion": "Reptil grande de río, de mandíbulas poderosas.",
+      "revisar": true
+    },
+    {
+      "slug": "codorniz",
+      "nombre": "Codorniz",
+      "grupo": "Animales",
+      "definicion": "Ave pequeña de campo, de vuelo corto y rápido.",
+      "revisar": true
+    },
+    {
+      "slug": "comadreja",
+      "nombre": "Comadreja",
+      "grupo": "Animales",
+      "definicion": "Pequeño mamífero carnívoro, ágil y de cuerpo alargado.",
+      "revisar": true
+    },
+    {
+      "slug": "conejo",
+      "nombre": "Conejo",
+      "grupo": "Animales",
+      "definicion": "Mamífero roedor de orejas largas que vive en madrigueras.",
+      "revisar": true
+    },
+    {
+      "slug": "cordero",
+      "nombre": "Cordero",
+      "grupo": "Animales",
+      "definicion": "Cría de la oveja; símbolo de inocencia.",
+      "revisar": true
+    },
+    {
+      "slug": "cuclillo",
+      "nombre": "Cuclillo",
+      "grupo": "Animales",
+      "definicion": "Cuco; ave que pone sus huevos en nidos ajenos.",
+      "revisar": true
+    },
+    {
+      "slug": "cuervo",
+      "nombre": "Cuervo",
+      "grupo": "Animales",
+      "definicion": "Ave de plumaje negro, tenida por astuta y charlatana.",
+      "revisar": true
+    },
+    {
+      "slug": "culebra",
+      "nombre": "Culebra",
+      "grupo": "Animales",
+      "definicion": "Serpiente pequeña, generalmente no venenosa.",
+      "revisar": true
+    },
+    {
+      "slug": "elefante",
+      "nombre": "Elefante",
+      "grupo": "Animales",
+      "definicion": "El mayor de los animales terrestres, con trompa y colmillos.",
+      "revisar": true
+    },
+    {
+      "slug": "escarabajo",
+      "nombre": "Escarabajo",
+      "grupo": "Animales",
+      "definicion": "Insecto de caparazón duro y brillante.",
+      "revisar": true
+    },
+    {
+      "slug": "faisan",
+      "nombre": "Faisán",
+      "grupo": "Animales",
+      "definicion": "Ave de vistoso plumaje y cola larga.",
+      "revisar": true
+    },
+    {
+      "slug": "gallina",
+      "nombre": "Gallina",
+      "grupo": "Animales",
+      "definicion": "Hembra del gallo; ave de corral que pone huevos.",
+      "revisar": true
+    },
+    {
+      "slug": "gallo",
+      "nombre": "Gallo",
+      "grupo": "Animales",
+      "definicion": "Ave de corral de cresta roja que canta al amanecer.",
+      "revisar": true
+    },
+    {
+      "slug": "ganso",
+      "nombre": "Ganso",
+      "grupo": "Animales",
+      "definicion": "Ave acuática doméstica de cuello largo; también oca.",
+      "revisar": true
+    },
+    {
+      "slug": "gato",
+      "nombre": "Gato",
+      "grupo": "Animales",
+      "definicion": "Felino doméstico, cazador de ratones.",
+      "revisar": true
+    },
+    {
+      "slug": "gorrion",
+      "nombre": "Gorrión",
+      "grupo": "Animales",
+      "definicion": "Pájaro pequeño y pardo, muy común en las ciudades.",
+      "revisar": true
+    },
+    {
+      "slug": "grillo",
+      "nombre": "Grillo",
+      "grupo": "Animales",
+      "definicion": "Insecto que canta de noche frotando las alas.",
+      "revisar": true
+    },
+    {
+      "slug": "grulla",
+      "nombre": "Grulla",
+      "grupo": "Animales",
+      "definicion": "Ave zancuda de cuello largo que migra en bandadas.",
+      "revisar": true
+    },
+    {
+      "slug": "gusano",
+      "nombre": "Gusano",
+      "grupo": "Animales",
+      "definicion": "Animal pequeño de cuerpo blando y alargado, sin patas; incluye el de seda.",
+      "revisar": true
+    },
+    {
+      "slug": "halcon",
+      "nombre": "Halcón",
+      "grupo": "Animales",
+      "definicion": "Ave rapaz veloz, usada antiguamente en la caza.",
+      "revisar": true
+    },
+    {
+      "slug": "hormiga",
+      "nombre": "Hormiga",
+      "grupo": "Animales",
+      "definicion": "Insecto que vive en colonias; símbolo de previsión y trabajo.",
+      "revisar": true
+    },
+    {
+      "slug": "huron",
+      "nombre": "Hurón",
+      "grupo": "Animales",
+      "definicion": "Pequeño mamífero carnívoro usado para cazar conejos.",
+      "revisar": true
+    },
+    {
+      "slug": "jabali",
+      "nombre": "Jabalí",
+      "grupo": "Animales",
+      "definicion": "Cerdo salvaje de colmillos salientes.",
+      "revisar": true
+    },
+    {
+      "slug": "jilguero",
+      "nombre": "Jilguero",
+      "grupo": "Animales",
+      "definicion": "Pájaro pequeño de plumaje colorido y canto agradable.",
+      "revisar": true
+    },
+    {
+      "slug": "lagarto",
+      "nombre": "Lagarto",
+      "grupo": "Animales",
+      "definicion": "Reptil de cuatro patas y cola larga; incluye la lagartija.",
+      "revisar": true
+    },
+    {
+      "slug": "lechuza",
+      "nombre": "Lechuza",
+      "grupo": "Animales",
+      "definicion": "Ave rapaz nocturna de cara blanca en forma de corazón.",
+      "revisar": true
+    },
+    {
+      "slug": "leon",
+      "nombre": "León",
+      "grupo": "Animales",
+      "definicion": "Gran felino; en la fábula, el rey de los animales.",
+      "revisar": true
+    },
+    {
+      "slug": "leopardo",
+      "nombre": "Leopardo",
+      "grupo": "Animales",
+      "definicion": "Felino de piel manchada, ágil y feroz.",
+      "revisar": true
+    },
+    {
+      "slug": "liebre",
+      "nombre": "Liebre",
+      "grupo": "Animales",
+      "definicion": "Mamífero parecido al conejo, muy veloz.",
+      "revisar": true
+    },
+    {
+      "slug": "lobo",
+      "nombre": "Lobo",
+      "grupo": "Animales",
+      "definicion": "Mamífero carnívoro salvaje, parecido al perro; símbolo de ferocidad.",
+      "revisar": true
+    },
+    {
+      "slug": "loro",
+      "nombre": "Loro",
+      "grupo": "Animales",
+      "definicion": "Ave de plumaje vistoso capaz de imitar la voz humana; incluye papagayo y guacamayo.",
+      "revisar": true
+    },
+    {
+      "slug": "mariposa",
+      "nombre": "Mariposa",
+      "grupo": "Animales",
+      "definicion": "Insecto de alas grandes y coloridas que nace de una oruga.",
+      "revisar": true
+    },
+    {
+      "slug": "marmota",
+      "nombre": "Marmota",
+      "grupo": "Animales",
+      "definicion": "Roedor de montaña que duerme durante el invierno.",
+      "revisar": true
+    },
+    {
+      "slug": "milano",
+      "nombre": "Milano",
+      "grupo": "Animales",
+      "definicion": "Ave rapaz de cola ahorquillada.",
+      "revisar": true
+    },
+    {
+      "slug": "mirlo",
+      "nombre": "Mirlo",
+      "grupo": "Animales",
+      "definicion": "Pájaro de plumaje negro y canto melodioso.",
+      "revisar": true
+    },
+    {
+      "slug": "mochuelo",
+      "nombre": "Mochuelo",
+      "grupo": "Animales",
+      "definicion": "Pequeña ave rapaz nocturna.",
+      "revisar": true
+    },
+    {
+      "slug": "mona",
+      "nombre": "Mona",
+      "grupo": "Animales",
+      "definicion": "Hembra del mono; en la fábula, imitadora y presumida.",
+      "revisar": true
+    },
+    {
+      "slug": "mono",
+      "nombre": "Mono",
+      "grupo": "Animales",
+      "definicion": "Primate ágil e imitador.",
+      "revisar": true
+    },
+    {
+      "slug": "mosca",
+      "nombre": "Mosca",
+      "grupo": "Animales",
+      "definicion": "Insecto volador pequeño y molesto.",
+      "revisar": true
+    },
+    {
+      "slug": "moscardon",
+      "nombre": "Moscardón",
+      "grupo": "Animales",
+      "definicion": "Mosca grande y zumbadora.",
+      "revisar": true
+    },
+    {
+      "slug": "mosquito",
+      "nombre": "Mosquito",
+      "grupo": "Animales",
+      "definicion": "Insecto pequeño que pica para chupar sangre.",
+      "revisar": true
+    },
+    {
+      "slug": "mula",
+      "nombre": "Mula",
+      "grupo": "Animales",
+      "definicion": "Hija de asno y yegua; animal de carga. Incluye el mulo.",
+      "revisar": true
+    },
+    {
+      "slug": "murcielago",
+      "nombre": "Murciélago",
+      "grupo": "Animales",
+      "definicion": "Mamífero volador nocturno.",
+      "revisar": true
+    },
+    {
+      "slug": "oruga",
+      "nombre": "Oruga",
+      "grupo": "Animales",
+      "definicion": "Larva de la mariposa, con forma de gusano.",
+      "revisar": true
+    },
+    {
+      "slug": "oso",
+      "nombre": "Oso",
+      "grupo": "Animales",
+      "definicion": "Mamífero grande y fuerte del bosque.",
+      "revisar": true
+    },
+    {
+      "slug": "ostra",
+      "nombre": "Ostra",
+      "grupo": "Animales",
+      "definicion": "Molusco marino de concha áspera, a veces con perla.",
+      "revisar": true
+    },
+    {
+      "slug": "oveja",
+      "nombre": "Oveja",
+      "grupo": "Animales",
+      "definicion": "Rumiante doméstico que da lana y leche.",
+      "revisar": true
+    },
+    {
+      "slug": "paloma",
+      "nombre": "Paloma",
+      "grupo": "Animales",
+      "definicion": "Ave mansa, símbolo de paz.",
+      "revisar": true
+    },
+    {
+      "slug": "pato",
+      "nombre": "Pato",
+      "grupo": "Animales",
+      "definicion": "Ave acuática de pico ancho y patas palmeadas.",
+      "revisar": true
+    },
+    {
+      "slug": "pava",
+      "nombre": "Pava",
+      "grupo": "Animales",
+      "definicion": "Hembra del pavo.",
+      "revisar": true
+    },
+    {
+      "slug": "pavo",
+      "nombre": "Pavo",
+      "grupo": "Animales",
+      "definicion": "Ave de corral; el pavo real despliega su cola en abanico.",
+      "revisar": true
+    },
+    {
+      "slug": "pelicano",
+      "nombre": "Pelícano",
+      "grupo": "Animales",
+      "definicion": "Ave acuática con una bolsa bajo el pico para guardar peces.",
+      "revisar": true
+    },
+    {
+      "slug": "perdiz",
+      "nombre": "Perdiz",
+      "grupo": "Animales",
+      "definicion": "Ave de campo de vuelo corto, apreciada en la caza.",
+      "revisar": true
+    },
+    {
+      "slug": "perro",
+      "nombre": "Perro",
+      "grupo": "Animales",
+      "definicion": "Mamífero doméstico, compañero y guardián; incluye gozque y lebrel.",
+      "revisar": true
+    },
+    {
+      "slug": "pez",
+      "nombre": "Pez",
+      "grupo": "Animales",
+      "definicion": "Animal acuático que respira por branquias.",
+      "revisar": true
+    },
+    {
+      "slug": "pulga",
+      "nombre": "Pulga",
+      "grupo": "Animales",
+      "definicion": "Insecto diminuto y saltador que pica.",
+      "revisar": true
+    },
+    {
+      "slug": "rana",
+      "nombre": "Rana",
+      "grupo": "Animales",
+      "definicion": "Anfibio saltador que vive en charcas y croa.",
+      "revisar": true
+    },
+    {
+      "slug": "rata",
+      "nombre": "Rata",
+      "grupo": "Animales",
+      "definicion": "Roedor más grande que el ratón.",
+      "revisar": true
+    },
+    {
+      "slug": "raton",
+      "nombre": "Ratón",
+      "grupo": "Animales",
+      "definicion": "Roedor pequeño, presa del gato.",
+      "revisar": true
+    },
+    {
+      "slug": "renacuajo",
+      "nombre": "Renacuajo",
+      "grupo": "Animales",
+      "definicion": "Cría de la rana, antes de tener patas.",
+      "revisar": true
+    },
+    {
+      "slug": "ruisenor",
+      "nombre": "Ruiseñor",
+      "grupo": "Animales",
+      "definicion": "Pájaro famoso por su canto nocturno.",
+      "revisar": true
+    },
+    {
+      "slug": "sanguijuela",
+      "nombre": "Sanguijuela",
+      "grupo": "Animales",
+      "definicion": "Gusano acuático que chupa la sangre.",
+      "revisar": true
+    },
+    {
+      "slug": "sapo",
+      "nombre": "Sapo",
+      "grupo": "Animales",
+      "definicion": "Anfibio parecido a la rana, de piel rugosa.",
+      "revisar": true
+    },
+    {
+      "slug": "serpiente",
+      "nombre": "Serpiente",
+      "grupo": "Animales",
+      "definicion": "Reptil sin patas, a veces venenoso.",
+      "revisar": true
+    },
+    {
+      "slug": "tigre",
+      "nombre": "Tigre",
+      "grupo": "Animales",
+      "definicion": "Gran felino de piel rayada.",
+      "revisar": true
+    },
+    {
+      "slug": "topo",
+      "nombre": "Topo",
+      "grupo": "Animales",
+      "definicion": "Pequeño mamífero que vive bajo tierra y apenas ve.",
+      "revisar": true
+    },
+    {
+      "slug": "tordo",
+      "nombre": "Tordo",
+      "grupo": "Animales",
+      "definicion": "Pájaro de plumaje pardo con manchas.",
+      "revisar": true
+    },
+    {
+      "slug": "toro",
+      "nombre": "Toro",
+      "grupo": "Animales",
+      "definicion": "Macho de la vaca, fuerte y bravo.",
+      "revisar": true
+    },
+    {
+      "slug": "tortuga",
+      "nombre": "Tortuga",
+      "grupo": "Animales",
+      "definicion": "Reptil lento protegido por un caparazón.",
+      "revisar": true
+    },
+    {
+      "slug": "urraca",
+      "nombre": "Urraca",
+      "grupo": "Animales",
+      "definicion": "Ave blanca y negra que roba objetos brillantes; también marica.",
+      "revisar": true
+    },
+    {
+      "slug": "zangano",
+      "nombre": "Zángano",
+      "grupo": "Animales",
+      "definicion": "Macho de la abeja, que no trabaja; por extensión, el holgazán.",
+      "revisar": true
+    },
+    {
+      "slug": "zarigueya",
+      "nombre": "Zarigüeya",
+      "grupo": "Animales",
+      "definicion": "Mamífero americano que lleva a sus crías en una bolsa o a la espalda.",
+      "revisar": true
+    },
+    {
+      "slug": "zorro",
+      "nombre": "Zorro",
+      "grupo": "Animales",
+      "definicion": "Mamífero de cola larga; en la fábula, símbolo de astucia.",
+      "revisar": true
+    },
+    {
+      "slug": "aligustre",
+      "nombre": "Aligustre",
+      "grupo": "Plantas",
+      "definicion": "Arbusto de hojas perennes, usado en setos.",
+      "revisar": true
+    },
+    {
+      "slug": "calabaza",
+      "nombre": "Calabaza",
+      "grupo": "Plantas",
+      "definicion": "Planta rastrera de fruto grande; también su fruto.",
+      "revisar": true
+    },
+    {
+      "slug": "castano",
+      "nombre": "Castaño",
+      "grupo": "Plantas",
+      "definicion": "Árbol que da castañas.",
+      "revisar": true
+    },
+    {
+      "slug": "cedro",
+      "nombre": "Cedro",
+      "grupo": "Plantas",
+      "definicion": "Árbol alto de madera aromática y duradera.",
+      "revisar": true
+    },
+    {
+      "slug": "clematide",
+      "nombre": "Clemátide",
+      "grupo": "Plantas",
+      "definicion": "Planta trepadora de flores vistosas.",
+      "revisar": true
+    },
+    {
+      "slug": "encina",
+      "nombre": "Encina",
+      "grupo": "Plantas",
+      "definicion": "Árbol robusto que da bellotas.",
+      "revisar": true
+    },
+    {
+      "slug": "estaca",
+      "nombre": "Estaca",
+      "grupo": "Plantas",
+      "definicion": "Palo clavado en la tierra que sirve de apoyo a una planta.",
+      "revisar": true
+    },
+    {
+      "slug": "fresno",
+      "nombre": "Fresno",
+      "grupo": "Plantas",
+      "definicion": "Árbol de madera flexible y resistente.",
+      "revisar": true
+    },
+    {
+      "slug": "higuera",
+      "nombre": "Higuera",
+      "grupo": "Plantas",
+      "definicion": "Árbol que da higos.",
+      "revisar": true
+    },
+    {
+      "slug": "jazmin",
+      "nombre": "Jazmín",
+      "grupo": "Plantas",
+      "definicion": "Arbusto de flores blancas muy perfumadas.",
+      "revisar": true
+    },
+    {
+      "slug": "lirio",
+      "nombre": "Lirio",
+      "grupo": "Plantas",
+      "definicion": "Planta de flores grandes y elegantes.",
+      "revisar": true
+    },
+    {
+      "slug": "melocotonero",
+      "nombre": "Melocotonero",
+      "grupo": "Plantas",
+      "definicion": "Árbol que da melocotones.",
+      "revisar": true
+    },
+    {
+      "slug": "nogal",
+      "nombre": "Nogal",
+      "grupo": "Plantas",
+      "definicion": "Árbol que da nueces.",
+      "revisar": true
+    },
+    {
+      "slug": "olmo",
+      "nombre": "Olmo",
+      "grupo": "Plantas",
+      "definicion": "Árbol alto de sombra amplia.",
+      "revisar": true
+    },
+    {
+      "slug": "parietaria",
+      "nombre": "Parietaria",
+      "grupo": "Plantas",
+      "definicion": "Hierba que crece en muros y paredes.",
+      "revisar": true
+    },
+    {
+      "slug": "peral",
+      "nombre": "Peral",
+      "grupo": "Plantas",
+      "definicion": "Árbol que da peras.",
+      "revisar": true
+    },
+    {
+      "slug": "planta",
+      "nombre": "Planta",
+      "grupo": "Plantas",
+      "definicion": "Vegetal en general, cuando la fábula no precisa la especie.",
+      "revisar": true
+    },
+    {
+      "slug": "rosa",
+      "nombre": "Rosa",
+      "grupo": "Plantas",
+      "definicion": "Flor del rosal, de belleza y espinas proverbiales.",
+      "revisar": true
+    },
+    {
+      "slug": "salvia",
+      "nombre": "Salvia",
+      "grupo": "Plantas",
+      "definicion": "Planta aromática y medicinal.",
+      "revisar": true
+    },
+    {
+      "slug": "sauce",
+      "nombre": "Sauce",
+      "grupo": "Plantas",
+      "definicion": "Árbol de ramas colgantes que crece junto al agua.",
+      "revisar": true
+    },
+    {
+      "slug": "te",
+      "nombre": "Té",
+      "grupo": "Plantas",
+      "definicion": "Arbusto cuyas hojas se usan para preparar la infusión del mismo nombre.",
+      "revisar": true
+    },
+    {
+      "slug": "tomillo",
+      "nombre": "Tomillo",
+      "grupo": "Plantas",
+      "definicion": "Planta aromática pequeña de los campos.",
+      "revisar": true
+    },
+    {
+      "slug": "vid",
+      "nombre": "Vid",
+      "grupo": "Plantas",
+      "definicion": "Planta trepadora que da las uvas.",
+      "revisar": true
+    },
+    {
+      "slug": "abanico",
+      "nombre": "Abanico",
+      "grupo": "Objetos",
+      "definicion": "Objeto plegable para darse aire.",
+      "revisar": true
+    },
+    {
+      "slug": "alforja",
+      "nombre": "Alforja",
+      "grupo": "Objetos",
+      "definicion": "Bolsa doble que se lleva al hombro o sobre una caballería.",
+      "revisar": true
+    },
+    {
+      "slug": "campana",
+      "nombre": "Campana",
+      "grupo": "Objetos",
+      "definicion": "Instrumento de metal que suena al ser golpeado.",
+      "revisar": true
+    },
+    {
+      "slug": "candela",
+      "nombre": "Candela",
+      "grupo": "Objetos",
+      "definicion": "Vela de cera o sebo.",
+      "revisar": true
+    },
+    {
+      "slug": "coche",
+      "nombre": "Coche",
+      "grupo": "Objetos",
+      "definicion": "Carruaje tirado por caballos.",
+      "revisar": true
+    },
+    {
+      "slug": "eslabon",
+      "nombre": "Eslabón",
+      "grupo": "Objetos",
+      "definicion": "Pieza de una cadena; también el hierro con que se saca fuego del pedernal.",
+      "revisar": true
+    },
+    {
+      "slug": "espada",
+      "nombre": "Espada",
+      "grupo": "Objetos",
+      "definicion": "Arma de hoja larga y cortante.",
+      "revisar": true
+    },
+    {
+      "slug": "espejo",
+      "nombre": "Espejo",
+      "grupo": "Objetos",
+      "definicion": "Superficie que refleja la imagen.",
+      "revisar": true
+    },
+    {
+      "slug": "esquilon",
+      "nombre": "Esquilón",
+      "grupo": "Objetos",
+      "definicion": "Campana pequeña o cencerro grande.",
+      "revisar": true
+    },
+    {
+      "slug": "lengua",
+      "nombre": "Lengua",
+      "grupo": "Objetos",
+      "definicion": "Órgano del habla; en la fábula, la palabra frente a la fuerza.",
+      "revisar": true
+    },
+    {
+      "slug": "manguito",
+      "nombre": "Manguito",
+      "grupo": "Objetos",
+      "definicion": "Rollo de piel en el que se metían las manos para abrigarlas.",
+      "revisar": true
+    },
+    {
+      "slug": "navaja",
+      "nombre": "Navaja",
+      "grupo": "Objetos",
+      "definicion": "Cuchillo de hoja plegable.",
+      "revisar": true
+    },
+    {
+      "slug": "papel",
+      "nombre": "Papel",
+      "grupo": "Objetos",
+      "definicion": "Hoja delgada para escribir o imprimir.",
+      "revisar": true
+    },
+    {
+      "slug": "pedernal",
+      "nombre": "Pedernal",
+      "grupo": "Objetos",
+      "definicion": "Piedra dura que, golpeada con el eslabón, da chispas.",
+      "revisar": true
+    },
+    {
+      "slug": "piedra",
+      "nombre": "Piedra",
+      "grupo": "Objetos",
+      "definicion": "Trozo de roca.",
+      "revisar": true
+    },
+    {
+      "slug": "quitasol",
+      "nombre": "Quitasol",
+      "grupo": "Objetos",
+      "definicion": "Sombrilla para protegerse del sol.",
+      "revisar": true
+    },
+    {
+      "slug": "red",
+      "nombre": "Red",
+      "grupo": "Objetos",
+      "definicion": "Malla para pescar o cazar.",
+      "revisar": true
+    },
+    {
+      "slug": "tinta",
+      "nombre": "Tinta",
+      "grupo": "Objetos",
+      "definicion": "Líquido de color para escribir.",
+      "revisar": true
+    },
+    {
+      "slug": "agua",
+      "nombre": "Agua",
+      "grupo": "Elementos y partes del cuerpo",
+      "definicion": "Elemento líquido de ríos, lluvia y mares.",
+      "revisar": true
+    },
+    {
+      "slug": "diente",
+      "nombre": "Diente",
+      "grupo": "Elementos y partes del cuerpo",
+      "definicion": "Pieza dura de la boca que sirve para morder.",
+      "revisar": true
+    },
+    {
+      "slug": "fuego",
+      "nombre": "Fuego",
+      "grupo": "Elementos y partes del cuerpo",
+      "definicion": "Llama y calor que produce lo que arde.",
+      "revisar": true
+    },
+    {
+      "slug": "nariz",
+      "nombre": "Nariz",
+      "grupo": "Elementos y partes del cuerpo",
+      "definicion": "Órgano del olfato, en medio de la cara.",
+      "revisar": true
+    },
+    {
+      "slug": "nieve",
+      "nombre": "Nieve",
+      "grupo": "Elementos y partes del cuerpo",
+      "definicion": "Agua helada que cae en copos.",
+      "revisar": true
+    },
+    {
+      "slug": "ojo",
+      "nombre": "Ojo",
+      "grupo": "Elementos y partes del cuerpo",
+      "definicion": "Órgano de la vista.",
+      "revisar": true
+    },
+    {
+      "slug": "abogado",
+      "nombre": "Abogado",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que defiende a otros en pleitos y juicios.",
+      "revisar": true
+    },
+    {
+      "slug": "amo",
+      "nombre": "Amo",
+      "grupo": "Roles humanos",
+      "definicion": "Dueño de una casa, de un animal o de criados.",
+      "revisar": true
+    },
+    {
+      "slug": "anciano",
+      "nombre": "Anciano",
+      "grupo": "Roles humanos",
+      "definicion": "Persona de mucha edad.",
+      "revisar": true
+    },
+    {
+      "slug": "caminante",
+      "nombre": "Caminante",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que va de camino a pie.",
+      "revisar": true
+    },
+    {
+      "slug": "carretero",
+      "nombre": "Carretero",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que conduce carros.",
+      "revisar": true
+    },
+    {
+      "slug": "cazador",
+      "nombre": "Cazador",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que caza animales.",
+      "revisar": true
+    },
+    {
+      "slug": "chalan",
+      "nombre": "Chalán",
+      "grupo": "Roles humanos",
+      "definicion": "Tratante de caballos y otras bestias, a menudo con fama de tramposo.",
+      "revisar": true
+    },
+    {
+      "slug": "ciego",
+      "nombre": "Ciego",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que no ve.",
+      "revisar": true
+    },
+    {
+      "slug": "cojo",
+      "nombre": "Cojo",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que cojea.",
+      "revisar": true
+    },
+    {
+      "slug": "criada",
+      "nombre": "Criada",
+      "grupo": "Roles humanos",
+      "definicion": "Mujer que sirve en una casa.",
+      "revisar": true
+    },
+    {
+      "slug": "doctor",
+      "nombre": "Doctor",
+      "grupo": "Roles humanos",
+      "definicion": "Persona con el grado más alto de estudios; también médico.",
+      "revisar": true
+    },
+    {
+      "slug": "emperador",
+      "nombre": "Emperador",
+      "grupo": "Roles humanos",
+      "definicion": "Soberano de un imperio.",
+      "revisar": true
+    },
+    {
+      "slug": "enfermo",
+      "nombre": "Enfermo",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que padece una enfermedad.",
+      "revisar": true
+    },
+    {
+      "slug": "erudito",
+      "nombre": "Erudito",
+      "grupo": "Roles humanos",
+      "definicion": "Persona de mucho saber libresco, a veces vano.",
+      "revisar": true
+    },
+    {
+      "slug": "filosofo",
+      "nombre": "Filósofo",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que estudia y razona sobre la sabiduría.",
+      "revisar": true
+    },
+    {
+      "slug": "juez",
+      "nombre": "Juez",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que juzga y dicta sentencia.",
+      "revisar": true
+    },
+    {
+      "slug": "labrador",
+      "nombre": "Labrador",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que cultiva la tierra.",
+      "revisar": true
+    },
+    {
+      "slug": "ladron",
+      "nombre": "Ladrón",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que roba; incluye bandolero y salteador.",
+      "revisar": true
+    },
+    {
+      "slug": "lechera",
+      "nombre": "Lechera",
+      "grupo": "Roles humanos",
+      "definicion": "Mujer que vende leche.",
+      "revisar": true
+    },
+    {
+      "slug": "mago",
+      "nombre": "Mago",
+      "grupo": "Roles humanos",
+      "definicion": "Persona con poderes de encantamiento.",
+      "revisar": true
+    },
+    {
+      "slug": "manco",
+      "nombre": "Manco",
+      "grupo": "Roles humanos",
+      "definicion": "Persona a quien le falta un brazo o una mano.",
+      "revisar": true
+    },
+    {
+      "slug": "medico",
+      "nombre": "Médico",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que cura enfermedades.",
+      "revisar": true
+    },
+    {
+      "slug": "mudo",
+      "nombre": "Mudo",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que no puede hablar.",
+      "revisar": true
+    },
+    {
+      "slug": "naturalista",
+      "nombre": "Naturalista",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que estudia la naturaleza.",
+      "revisar": true
+    },
+    {
+      "slug": "nino",
+      "nombre": "Niño",
+      "grupo": "Roles humanos",
+      "definicion": "Persona de pocos años.",
+      "revisar": true
+    },
+    {
+      "slug": "pastor",
+      "nombre": "Pastor",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que cuida el ganado.",
+      "revisar": true
+    },
+    {
+      "slug": "picaro",
+      "nombre": "Pícaro",
+      "grupo": "Roles humanos",
+      "definicion": "Persona astuta y sin escrúpulos que vive de engaños.",
+      "revisar": true
+    },
+    {
+      "slug": "pobre",
+      "nombre": "Pobre",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que carece de lo necesario.",
+      "revisar": true
+    },
+    {
+      "slug": "poeta",
+      "nombre": "Poeta",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que escribe versos.",
+      "revisar": true
+    },
+    {
+      "slug": "principe",
+      "nombre": "Príncipe",
+      "grupo": "Roles humanos",
+      "definicion": "Hijo del rey y heredero del trono.",
+      "revisar": true
+    },
+    {
+      "slug": "rey",
+      "nombre": "Rey",
+      "grupo": "Roles humanos",
+      "definicion": "Soberano de un reino.",
+      "revisar": true
+    },
+    {
+      "slug": "rustico",
+      "nombre": "Rústico",
+      "grupo": "Roles humanos",
+      "definicion": "Persona del campo, sencilla y sin refinamiento.",
+      "revisar": true
+    },
+    {
+      "slug": "sordo",
+      "nombre": "Sordo",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que no oye.",
+      "revisar": true
+    },
+    {
+      "slug": "titiritero",
+      "nombre": "Titiritero",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que maneja títeres o hace juegos de habilidad en público.",
+      "revisar": true
+    },
+    {
+      "slug": "trapero",
+      "nombre": "Trapero",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que recoge y vende trapos y desechos.",
+      "revisar": true
+    },
+    {
+      "slug": "zapatero",
+      "nombre": "Zapatero",
+      "grupo": "Roles humanos",
+      "definicion": "Persona que hace o arregla zapatos.",
+      "revisar": true
+    },
+    {
+      "slug": "amor",
+      "nombre": "Amor",
+      "grupo": "Entidades míticas",
+      "definicion": "El Amor personificado, como el dios Cupido.",
+      "revisar": true
+    },
+    {
+      "slug": "fantasma",
+      "nombre": "Fantasma",
+      "grupo": "Entidades míticas",
+      "definicion": "Aparición de un muerto o figura imaginaria que asusta.",
+      "revisar": true
+    },
+    {
+      "slug": "hada",
+      "nombre": "Hada",
+      "grupo": "Entidades míticas",
+      "definicion": "Ser fantástico de figura de mujer con poderes mágicos.",
+      "revisar": true
+    },
+    {
+      "slug": "locura",
+      "nombre": "Locura",
+      "grupo": "Entidades míticas",
+      "definicion": "La Locura personificada.",
+      "revisar": true
+    },
+    {
+      "slug": "muerte",
+      "nombre": "Muerte",
+      "grupo": "Entidades míticas",
+      "definicion": "La Muerte personificada.",
+      "revisar": true
+    },
+    {
+      "slug": "vision",
+      "nombre": "Visión",
+      "grupo": "Entidades míticas",
+      "definicion": "Aparición sobrenatural o imaginaria.",
+      "revisar": true
+    },
+    {
+      "slug": "zeus",
+      "nombre": "Zeus",
+      "grupo": "Entidades míticas",
+      "definicion": "Dios supremo de la mitología griega; Júpiter para los romanos.",
+      "revisar": true
+    }
+  ]
+}

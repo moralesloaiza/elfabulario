@@ -1,0 +1,274 @@
+{
+  "valores": [
+    {
+      "slug": "adulacion",
+      "nombre": "Adulación",
+      "definicion": "Alabanza interesada para ganarse el favor de alguien.",
+      "revisar": true
+    },
+    {
+      "slug": "amistad",
+      "nombre": "Amistad",
+      "definicion": "Afecto leal entre iguales, y su prueba en la necesidad.",
+      "revisar": true
+    },
+    {
+      "slug": "astucia",
+      "nombre": "Astucia",
+      "definicion": "Habilidad para lograr un fin con ingenio o engaño.",
+      "revisar": true
+    },
+    {
+      "slug": "cobardia",
+      "nombre": "Cobardía",
+      "definicion": "Falta de valor ante el peligro.",
+      "revisar": true
+    },
+    {
+      "slug": "codicia",
+      "nombre": "Codicia",
+      "definicion": "Deseo desmedido de riquezas.",
+      "revisar": true
+    },
+    {
+      "slug": "critica-literaria",
+      "nombre": "Crítica literaria",
+      "definicion": "Lección sobre el oficio de escribir, los autores y los críticos.",
+      "revisar": true
+    },
+    {
+      "slug": "critica-social",
+      "nombre": "Crítica social",
+      "definicion": "Comentario amplio sobre las costumbres y los defectos de la sociedad.",
+      "revisar": true
+    },
+    {
+      "slug": "engano",
+      "nombre": "Engaño",
+      "definicion": "Hacer creer lo que no es para sacar provecho.",
+      "revisar": true
+    },
+    {
+      "slug": "envidia",
+      "nombre": "Envidia",
+      "definicion": "Pesar por el bien ajeno.",
+      "revisar": true
+    },
+    {
+      "slug": "esperanza",
+      "nombre": "Esperanza",
+      "definicion": "Confianza en que llegará lo que se desea.",
+      "revisar": true
+    },
+    {
+      "slug": "generosidad",
+      "nombre": "Generosidad",
+      "definicion": "Inclinación a dar y ayudar sin esperar nada a cambio.",
+      "revisar": true
+    },
+    {
+      "slug": "guerra",
+      "nombre": "Guerra",
+      "definicion": "Lucha armada y sus consecuencias.",
+      "revisar": true
+    },
+    {
+      "slug": "gula",
+      "nombre": "Gula",
+      "definicion": "Exceso en el comer y el beber.",
+      "revisar": true
+    },
+    {
+      "slug": "hambre",
+      "nombre": "Hambre",
+      "definicion": "Necesidad de comer, y lo que lleva a hacer.",
+      "revisar": true
+    },
+    {
+      "slug": "hipocresia",
+      "nombre": "Hipocresía",
+      "definicion": "Fingir virtudes o sentimientos que no se tienen.",
+      "revisar": true
+    },
+    {
+      "slug": "humildad",
+      "nombre": "Humildad",
+      "definicion": "Conocimiento de las propias limitaciones, sin soberbia.",
+      "revisar": true
+    },
+    {
+      "slug": "ingratitud",
+      "nombre": "Ingratitud",
+      "definicion": "Olvido o desprecio del bien recibido.",
+      "revisar": true
+    },
+    {
+      "slug": "inocencia",
+      "nombre": "Inocencia",
+      "definicion": "Candor de quien no sospecha el mal.",
+      "revisar": true
+    },
+    {
+      "slug": "ironia",
+      "nombre": "Ironía",
+      "definicion": "Burla fina que da a entender lo contrario de lo que se dice.",
+      "revisar": true
+    },
+    {
+      "slug": "justicia",
+      "nombre": "Justicia",
+      "definicion": "Dar a cada uno lo que le corresponde.",
+      "revisar": true
+    },
+    {
+      "slug": "lealtad",
+      "nombre": "Lealtad",
+      "definicion": "Fidelidad a la palabra dada y a los suyos.",
+      "revisar": true
+    },
+    {
+      "slug": "libertad",
+      "nombre": "Libertad",
+      "definicion": "Facultad de obrar por voluntad propia, frente a la sujeción.",
+      "revisar": true
+    },
+    {
+      "slug": "maldad",
+      "nombre": "Maldad",
+      "definicion": "Inclinación a hacer daño.",
+      "revisar": true
+    },
+    {
+      "slug": "mar",
+      "nombre": "Mar",
+      "definicion": "El mar como escenario o fuerza de la fábula.",
+      "revisar": true
+    },
+    {
+      "slug": "mentira",
+      "nombre": "Mentira",
+      "definicion": "Decir lo contrario de lo que se sabe o piensa.",
+      "revisar": true
+    },
+    {
+      "slug": "miedo",
+      "nombre": "Miedo",
+      "definicion": "Temor ante un peligro real o imaginario.",
+      "revisar": true
+    },
+    {
+      "slug": "muerte",
+      "nombre": "Muerte",
+      "definicion": "El fin de la vida y la actitud ante él.",
+      "revisar": true
+    },
+    {
+      "slug": "naturaleza",
+      "nombre": "Naturaleza",
+      "definicion": "El orden natural y lo que no se puede cambiar.",
+      "revisar": true
+    },
+    {
+      "slug": "necedad",
+      "nombre": "Necedad",
+      "definicion": "Torpeza de quien no sabe lo que hace o dice.",
+      "revisar": true
+    },
+    {
+      "slug": "pereza",
+      "nombre": "Pereza",
+      "definicion": "Falta de ganas de trabajar o de esforzarse.",
+      "revisar": true
+    },
+    {
+      "slug": "piedad",
+      "nombre": "Piedad",
+      "definicion": "Compasión por el que sufre.",
+      "revisar": true
+    },
+    {
+      "slug": "pobreza",
+      "nombre": "Pobreza",
+      "definicion": "Escasez de lo necesario para vivir.",
+      "revisar": true
+    },
+    {
+      "slug": "poder",
+      "nombre": "Poder",
+      "definicion": "El dominio sobre otros y su abuso.",
+      "revisar": true
+    },
+    {
+      "slug": "prudencia",
+      "nombre": "Prudencia",
+      "definicion": "Pensar antes de obrar para evitar daños.",
+      "revisar": true
+    },
+    {
+      "slug": "riqueza",
+      "nombre": "Riqueza",
+      "definicion": "Abundancia de bienes, y lo que trae consigo.",
+      "revisar": true
+    },
+    {
+      "slug": "sabiduria",
+      "nombre": "Sabiduría",
+      "definicion": "Conocimiento profundo unido al buen juicio.",
+      "revisar": true
+    },
+    {
+      "slug": "soberbia",
+      "nombre": "Soberbia",
+      "definicion": "Creerse superior a los demás.",
+      "revisar": true
+    },
+    {
+      "slug": "trabajo",
+      "nombre": "Trabajo",
+      "definicion": "El esfuerzo constante y su recompensa.",
+      "revisar": true
+    },
+    {
+      "slug": "traicion",
+      "nombre": "Traición",
+      "definicion": "Faltar a la confianza o a la lealtad debida.",
+      "revisar": true
+    },
+    {
+      "slug": "trampa",
+      "nombre": "Trampa",
+      "definicion": "Ardid para hacer caer a alguien.",
+      "revisar": true
+    },
+    {
+      "slug": "valentia",
+      "nombre": "Valentía",
+      "definicion": "Valor para afrontar el peligro.",
+      "revisar": true
+    },
+    {
+      "slug": "vanidad",
+      "nombre": "Vanidad",
+      "definicion": "Deseo de ser admirado; presunción.",
+      "revisar": true
+    },
+    {
+      "slug": "vejez",
+      "nombre": "Vejez",
+      "definicion": "La última edad de la vida.",
+      "revisar": true
+    },
+    {
+      "slug": "venganza",
+      "nombre": "Venganza",
+      "definicion": "Devolver un daño recibido.",
+      "revisar": true
+    },
+    {
+      "slug": "verdad",
+      "nombre": "Verdad",
+      "definicion": "Lo que es conforme a la realidad.",
+      "revisar": true
+    }
+  ]
+}

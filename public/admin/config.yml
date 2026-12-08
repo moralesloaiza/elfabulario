@@ -1,8 +1,9 @@
 ﻿# Panel editorial de El Fabulario (Decap CMS).
 # Este archivo define cómo los colaboradores ven y editan fábulas,
 # entradas (bitácora y correspondencia) y autores.
-# Debe mantenerse sincronizado A MANO con src/content.config.ts y
-# src/utils/taxonomia.ts (la fuente única de verdad de slugs/displays).
+# Debe mantenerse sincronizado A MANO con src/content.config.ts. Los valores
+# de personajes, temas, formas y tradiciones viven en src/data/vocabulario/
+# (sección «Vocabulario» de este panel) y los selectores los leen de ahí.
 
 backend:
   name: github
@@ -99,279 +100,52 @@ collections:
       # --- Catalogación ---
       - name: "forma"
         label: "Forma"
-        widget: "select"
-        required: true
+        widget: "relation"
+        collection: "vocabulario"
+        file: "formas"
+        value_field: "valores.*.slug"
+        search_fields: ["valores.*.nombre", "valores.*.definicion"]
+        display_fields: ["valores.*.nombre"]
+        options_length: 300
         default: "prosa"
         hint: "Verso o prosa."
-        options:
-          - { label: "Prosa", value: "prosa" }
-          - { label: "Verso", value: "verso" }
       - name: "tradicion"
         label: "Tradición"
-        widget: "select"
+        widget: "relation"
+        collection: "vocabulario"
+        file: "tradiciones"
+        value_field: "valores.*.slug"
+        search_fields: ["valores.*.nombre", "valores.*.definicion"]
+        display_fields: ["valores.*.nombre"]
+        options_length: 300
         required: false
-        hint: "Tradición fabulística. Samaniego e Iriarte: hispánica (por la versión en verso castellano, no por el origen esópico)."
-        options:
-          - { label: "Budista", value: "budista" }
-          - { label: "Esópica", value: "esopica" }
-          - { label: "Hispánica", value: "hispanica" }
-          - { label: "Italiana", value: "italiana" }
-          - { label: "Oriental", value: "oriental" }
-          - { label: "Popular", value: "popular" }
-          - { label: "Talmúdica", value: "talmudica" }
+        hint: "Tradición fabulística. Samaniego e Iriarte: hispánica (por la versión en verso castellano, no por el origen esópico). Si falta una, añádela en Vocabulario › Tradiciones."
       - name: "temas"
         label: "Temas"
-        widget: "select"
+        widget: "relation"
+        collection: "vocabulario"
+        file: "temas"
+        value_field: "valores.*.slug"
+        search_fields: ["valores.*.nombre", "valores.*.definicion"]
+        display_fields: ["valores.*.nombre"]
+        options_length: 300
         multiple: true
-        required: true
         min: 1
-        hint: "Moralejas y motivos centrales. Al menos uno. «Crítica literaria» cuando la lección trata del oficio de escribir."
-        options:
-          - { label: "Adulación", value: "adulacion" }
-          - { label: "Amistad", value: "amistad" }
-          - { label: "Astucia", value: "astucia" }
-          - { label: "Cobardía", value: "cobardia" }
-          - { label: "Codicia", value: "codicia" }
-          - { label: "Crítica literaria", value: "critica-literaria" }
-          - { label: "Crítica social", value: "critica-social" }
-          - { label: "Engaño", value: "engano" }
-          - { label: "Envidia", value: "envidia" }
-          - { label: "Esperanza", value: "esperanza" }
-          - { label: "Generosidad", value: "generosidad" }
-          - { label: "Guerra", value: "guerra" }
-          - { label: "Gula", value: "gula" }
-          - { label: "Hambre", value: "hambre" }
-          - { label: "Hipocresía", value: "hipocresia" }
-          - { label: "Humildad", value: "humildad" }
-          - { label: "Ingratitud", value: "ingratitud" }
-          - { label: "Inocencia", value: "inocencia" }
-          - { label: "Ironía", value: "ironia" }
-          - { label: "Justicia", value: "justicia" }
-          - { label: "Lealtad", value: "lealtad" }
-          - { label: "Libertad", value: "libertad" }
-          - { label: "Maldad", value: "maldad" }
-          - { label: "Mar", value: "mar" }
-          - { label: "Mentira", value: "mentira" }
-          - { label: "Miedo", value: "miedo" }
-          - { label: "Muerte", value: "muerte" }
-          - { label: "Naturaleza", value: "naturaleza" }
-          - { label: "Necedad", value: "necedad" }
-          - { label: "Pereza", value: "pereza" }
-          - { label: "Piedad", value: "piedad" }
-          - { label: "Pobreza", value: "pobreza" }
-          - { label: "Poder", value: "poder" }
-          - { label: "Prudencia", value: "prudencia" }
-          - { label: "Riqueza", value: "riqueza" }
-          - { label: "Sabiduría", value: "sabiduria" }
-          - { label: "Soberbia", value: "soberbia" }
-          - { label: "Trabajo", value: "trabajo" }
-          - { label: "Traición", value: "traicion" }
-          - { label: "Trampa", value: "trampa" }
-          - { label: "Valentía", value: "valentia" }
-          - { label: "Vanidad", value: "vanidad" }
-          - { label: "Vejez", value: "vejez" }
-          - { label: "Venganza", value: "venganza" }
-          - { label: "Verdad", value: "verdad" }
+        hint: "Moralejas y motivos centrales. Al menos uno. «Crítica literaria» cuando la lección trata del oficio de escribir. Escribe para buscar por nombre o definición; si falta uno, añádelo en Vocabulario › Temas."
       - name: "personajes"
         label: "Personajes"
-        widget: "select"
+        widget: "relation"
+        collection: "vocabulario"
+        file: "personajes"
+        value_field: "valores.*.slug"
+        search_fields: ["valores.*.nombre", "valores.*.definicion"]
+        display_fields: ["valores.*.nombre"]
+        options_length: 300
         multiple: true
         required: false
         default: []
-        hint: "Animales, plantas, objetos, roles humanos o entidades míticas que protagonizan la fábula. No se etiquetan el humano genérico ni las figuras del marco (lector, escritor)."
-        options:
-          # Animales
-          - { label: "Abeja", value: "abeja" }
-          - { label: "Águila", value: "aguila" }
-          - { label: "Araña", value: "arana" }
-          - { label: "Ardilla", value: "ardilla" }
-          - { label: "Avestruz", value: "avestruz" }
-          - { label: "Avispa", value: "avispa" }
-          - { label: "Avutarda", value: "avutarda" }
-          - { label: "Buey", value: "buey" }
-          - { label: "Búho", value: "buho" }
-          - { label: "Burro", value: "burro" }
-          - { label: "Caballo", value: "caballo" }
-          - { label: "Cabra", value: "cabra" }
-          - { label: "Camello", value: "camello" }
-          - { label: "Cangrejo", value: "cangrejo" }
-          - { label: "Caracol", value: "caracol" }
-          - { label: "Carnero", value: "carnero" }
-          - { label: "Cerdo", value: "cerdo" }
-          - { label: "Chivo", value: "chivo" }
-          - { label: "Ciervo", value: "ciervo" }
-          - { label: "Cigarra", value: "cigarra" }
-          - { label: "Cigarrón", value: "cigarron" }
-          - { label: "Cigüeña", value: "ciguena" }
-          - { label: "Cisne", value: "cisne" }
-          - { label: "Cocodrilo", value: "cocodrilo" }
-          - { label: "Codorniz", value: "codorniz" }
-          - { label: "Comadreja", value: "comadreja" }
-          - { label: "Conejo", value: "conejo" }
-          - { label: "Cordero", value: "cordero" }
-          - { label: "Cuclillo", value: "cuclillo" }
-          - { label: "Cuervo", value: "cuervo" }
-          - { label: "Culebra", value: "culebra" }
-          - { label: "Elefante", value: "elefante" }
-          - { label: "Escarabajo", value: "escarabajo" }
-          - { label: "Faisán", value: "faisan" }
-          - { label: "Gallina", value: "gallina" }
-          - { label: "Gallo", value: "gallo" }
-          - { label: "Ganso", value: "ganso" }
-          - { label: "Gato", value: "gato" }
-          - { label: "Gorrión", value: "gorrion" }
-          - { label: "Grillo", value: "grillo" }
-          - { label: "Grulla", value: "grulla" }
-          - { label: "Gusano", value: "gusano" }
-          - { label: "Halcón", value: "halcon" }
-          - { label: "Hormiga", value: "hormiga" }
-          - { label: "Hurón", value: "huron" }
-          - { label: "Jabalí", value: "jabali" }
-          - { label: "Jilguero", value: "jilguero" }
-          - { label: "Lagarto", value: "lagarto" }
-          - { label: "Lechuza", value: "lechuza" }
-          - { label: "León", value: "leon" }
-          - { label: "Leopardo", value: "leopardo" }
-          - { label: "Liebre", value: "liebre" }
-          - { label: "Lobo", value: "lobo" }
-          - { label: "Loro", value: "loro" }
-          - { label: "Mariposa", value: "mariposa" }
-          - { label: "Marmota", value: "marmota" }
-          - { label: "Milano", value: "milano" }
-          - { label: "Mirlo", value: "mirlo" }
-          - { label: "Mochuelo", value: "mochuelo" }
-          - { label: "Mona", value: "mona" }
-          - { label: "Mono", value: "mono" }
-          - { label: "Mosca", value: "mosca" }
-          - { label: "Moscardón", value: "moscardon" }
-          - { label: "Mosquito", value: "mosquito" }
-          - { label: "Mula", value: "mula" }
-          - { label: "Murciélago", value: "murcielago" }
-          - { label: "Oruga", value: "oruga" }
-          - { label: "Oso", value: "oso" }
-          - { label: "Ostra", value: "ostra" }
-          - { label: "Oveja", value: "oveja" }
-          - { label: "Paloma", value: "paloma" }
-          - { label: "Pato", value: "pato" }
-          - { label: "Pava", value: "pava" }
-          - { label: "Pavo", value: "pavo" }
-          - { label: "Pelícano", value: "pelicano" }
-          - { label: "Perdiz", value: "perdiz" }
-          - { label: "Perro", value: "perro" }
-          - { label: "Pez", value: "pez" }
-          - { label: "Pulga", value: "pulga" }
-          - { label: "Rana", value: "rana" }
-          - { label: "Rata", value: "rata" }
-          - { label: "Ratón", value: "raton" }
-          - { label: "Renacuajo", value: "renacuajo" }
-          - { label: "Ruiseñor", value: "ruisenor" }
-          - { label: "Sanguijuela", value: "sanguijuela" }
-          - { label: "Sapo", value: "sapo" }
-          - { label: "Serpiente", value: "serpiente" }
-          - { label: "Tigre", value: "tigre" }
-          - { label: "Topo", value: "topo" }
-          - { label: "Tordo", value: "tordo" }
-          - { label: "Toro", value: "toro" }
-          - { label: "Tortuga", value: "tortuga" }
-          - { label: "Urraca", value: "urraca" }
-          - { label: "Zángano", value: "zangano" }
-          - { label: "Zarigüeya", value: "zarigueya" }
-          - { label: "Zorro", value: "zorro" }
-          # Plantas
-          - { label: "Aligustre", value: "aligustre" }
-          - { label: "Calabaza", value: "calabaza" }
-          - { label: "Castaño", value: "castano" }
-          - { label: "Cedro", value: "cedro" }
-          - { label: "Clemátide", value: "clematide" }
-          - { label: "Encina", value: "encina" }
-          - { label: "Estaca", value: "estaca" }
-          - { label: "Fresno", value: "fresno" }
-          - { label: "Higuera", value: "higuera" }
-          - { label: "Jazmín", value: "jazmin" }
-          - { label: "Lirio", value: "lirio" }
-          - { label: "Melocotonero", value: "melocotonero" }
-          - { label: "Nogal", value: "nogal" }
-          - { label: "Olmo", value: "olmo" }
-          - { label: "Parietaria", value: "parietaria" }
-          - { label: "Peral", value: "peral" }
-          - { label: "Planta", value: "planta" }
-          - { label: "Rosa", value: "rosa" }
-          - { label: "Salvia", value: "salvia" }
-          - { label: "Sauce", value: "sauce" }
-          - { label: "Té", value: "te" }
-          - { label: "Tomillo", value: "tomillo" }
-          - { label: "Vid", value: "vid" }
-          # Objetos
-          - { label: "Abanico", value: "abanico" }
-          - { label: "Alforja", value: "alforja" }
-          - { label: "Campana", value: "campana" }
-          - { label: "Candela", value: "candela" }
-          - { label: "Coche", value: "coche" }
-          - { label: "Eslabón", value: "eslabon" }
-          - { label: "Espada", value: "espada" }
-          - { label: "Espejo", value: "espejo" }
-          - { label: "Esquilón", value: "esquilon" }
-          - { label: "Lengua", value: "lengua" }
-          - { label: "Manguito", value: "manguito" }
-          - { label: "Navaja", value: "navaja" }
-          - { label: "Papel", value: "papel" }
-          - { label: "Pedernal", value: "pedernal" }
-          - { label: "Piedra", value: "piedra" }
-          - { label: "Quitasol", value: "quitasol" }
-          - { label: "Red", value: "red" }
-          - { label: "Tinta", value: "tinta" }
-          # Elementos y partes del cuerpo
-          - { label: "Agua", value: "agua" }
-          - { label: "Diente", value: "diente" }
-          - { label: "Fuego", value: "fuego" }
-          - { label: "Nariz", value: "nariz" }
-          - { label: "Nieve", value: "nieve" }
-          - { label: "Ojo", value: "ojo" }
-          # Roles humanos
-          - { label: "Abogado", value: "abogado" }
-          - { label: "Amo", value: "amo" }
-          - { label: "Anciano", value: "anciano" }
-          - { label: "Caminante", value: "caminante" }
-          - { label: "Carretero", value: "carretero" }
-          - { label: "Cazador", value: "cazador" }
-          - { label: "Chalán", value: "chalan" }
-          - { label: "Ciego", value: "ciego" }
-          - { label: "Cojo", value: "cojo" }
-          - { label: "Criada", value: "criada" }
-          - { label: "Doctor", value: "doctor" }
-          - { label: "Emperador", value: "emperador" }
-          - { label: "Enfermo", value: "enfermo" }
-          - { label: "Erudito", value: "erudito" }
-          - { label: "Filósofo", value: "filosofo" }
-          - { label: "Juez", value: "juez" }
-          - { label: "Labrador", value: "labrador" }
-          - { label: "Ladrón", value: "ladron" }
-          - { label: "Lechera", value: "lechera" }
-          - { label: "Mago", value: "mago" }
-          - { label: "Manco", value: "manco" }
-          - { label: "Médico", value: "medico" }
-          - { label: "Mudo", value: "mudo" }
-          - { label: "Naturalista", value: "naturalista" }
-          - { label: "Niño", value: "nino" }
-          - { label: "Pastor", value: "pastor" }
-          - { label: "Pícaro", value: "picaro" }
-          - { label: "Pobre", value: "pobre" }
-          - { label: "Poeta", value: "poeta" }
-          - { label: "Príncipe", value: "principe" }
-          - { label: "Rey", value: "rey" }
-          - { label: "Rústico", value: "rustico" }
-          - { label: "Sordo", value: "sordo" }
-          - { label: "Titiritero", value: "titiritero" }
-          - { label: "Trapero", value: "trapero" }
-          - { label: "Zapatero", value: "zapatero" }
-          # Entidades míticas
-          - { label: "Amor", value: "amor" }
-          - { label: "Fantasma", value: "fantasma" }
-          - { label: "Hada", value: "hada" }
-          - { label: "Locura", value: "locura" }
-          - { label: "Muerte", value: "muerte" }
-          - { label: "Visión", value: "vision" }
-          - { label: "Zeus", value: "zeus" }
+        hint: "Animales, plantas, objetos, roles humanos o entidades míticas que protagonizan la fábula. No se etiquetan el humano genérico ni las figuras del marco (lector, escritor). Antes de crear uno nuevo en Vocabulario › Personajes, busca un equivalente (gozque → perro, asno → burro)."
+
       # --- Ilustración y audio ---
       - { name: "ilustracion", label: "Ilustración", widget: "image", required: false, hint: "Proporción 3:2, mínimo 1200×800." }
       - { name: "foco", label: "Foco de la ilustración (%)", widget: "number", value_type: int, min: 0, max: 100, step: 1, required: false, hint: "Qué franja horizontal de la imagen se ve en la cabecera: 0 = borde superior, 50 = centro, 100 = borde inferior. Vacío = 8. Súbelo si sobra aire arriba; bájalo si corta lo importante." }
@@ -525,6 +299,77 @@ collections:
       # Los campos descripcion, sameAs, lugar_nacimiento y lugar_muerte (JSON-LD)
       # no están en el panel: se editan por Git. ¡Ojo! Guardar desde el panel una
       # ficha que los tenga puede borrarlos.
+
+  - name: "vocabulario"
+    label: "Vocabulario"
+    description: "Valores para catalogar las fábulas: personajes, temas, formas y tradiciones. Lo que añadas aquí aparece en los selectores de la fábula. El slug es lo que se guarda en cada fábula y forma la URL (/temas/<slug>/): minúsculas, sin tildes ni eñes, con guion, en masculino singular. Antes de crear uno, busca un equivalente. No cambies ni borres el slug de un valor que ya usan fábulas: la compilación fallará hasta corregirlas."
+    editor:
+      preview: false
+    files:
+      - name: "personajes"
+        label: "Personajes"
+        file: "src/data/vocabulario/personajes.json"
+        fields:
+          - name: "valores"
+            label: "Personajes"
+            label_singular: "Personaje"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.revisar | ternary('[REVISAR] ', '')}}{{fields.nombre}} — {{fields.definicion}}"
+            fields:
+              - { name: "nombre", label: "Nombre visible", widget: "string", hint: "Como se muestra en el sitio, p. ej. «Ruiseñor»." }
+              - { name: "slug", label: "Slug", widget: "string", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minúsculas sin tildes ni eñes, con guion como separador (p. ej. critica-literaria).'], hint: "Se guarda en las fábulas y forma la URL. No lo cambies si ya hay fábulas que lo usan." }
+              - name: "grupo"
+                label: "Grupo"
+                widget: "select"
+                options: ["Animales", "Plantas", "Objetos", "Elementos y partes del cuerpo", "Roles humanos", "Entidades míticas"]
+              - { name: "definicion", label: "Definición", widget: "string", required: false, hint: "Una línea que explique el valor. Ayuda a elegir bien al catalogar." }
+              - { name: "revisar", label: "Definición pendiente de revisión", widget: "boolean", default: false, required: false, hint: "Marcada en las definiciones redactadas por Claude. Desmárcala al darla por buena." }
+      - name: "temas"
+        label: "Temas"
+        file: "src/data/vocabulario/temas.json"
+        fields:
+          - name: "valores"
+            label: "Temas"
+            label_singular: "Tema"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.revisar | ternary('[REVISAR] ', '')}}{{fields.nombre}} — {{fields.definicion}}"
+            fields:
+              - { name: "nombre", label: "Nombre visible", widget: "string", hint: "Como se muestra en el sitio, p. ej. «Crítica literaria»." }
+              - { name: "slug", label: "Slug", widget: "string", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minúsculas sin tildes ni eñes, con guion como separador (p. ej. critica-literaria).'], hint: "Se guarda en las fábulas y forma la URL. No lo cambies si ya hay fábulas que lo usan." }
+              - { name: "definicion", label: "Definición", widget: "string", required: false, hint: "Una línea que explique el valor. Ayuda a elegir bien al catalogar." }
+              - { name: "revisar", label: "Definición pendiente de revisión", widget: "boolean", default: false, required: false, hint: "Marcada en las definiciones redactadas por Claude. Desmárcala al darla por buena." }
+      - name: "formas"
+        label: "Formas"
+        file: "src/data/vocabulario/formas.json"
+        fields:
+          - name: "valores"
+            label: "Formas"
+            label_singular: "Forma"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.revisar | ternary('[REVISAR] ', '')}}{{fields.nombre}} — {{fields.definicion}}"
+            fields:
+              - { name: "nombre", label: "Nombre visible", widget: "string", hint: "Como se muestra en el sitio, p. ej. «Verso»." }
+              - { name: "slug", label: "Slug", widget: "string", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minúsculas sin tildes ni eñes, con guion como separador (p. ej. critica-literaria).'], hint: "Se guarda en las fábulas y forma la URL. No lo cambies si ya hay fábulas que lo usan." }
+              - { name: "definicion", label: "Definición", widget: "string", required: false, hint: "Una línea que explique el valor. Ayuda a elegir bien al catalogar." }
+              - { name: "revisar", label: "Definición pendiente de revisión", widget: "boolean", default: false, required: false, hint: "Marcada en las definiciones redactadas por Claude. Desmárcala al darla por buena." }
+      - name: "tradiciones"
+        label: "Tradiciones"
+        file: "src/data/vocabulario/tradiciones.json"
+        fields:
+          - name: "valores"
+            label: "Tradiciones"
+            label_singular: "Tradición"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.revisar | ternary('[REVISAR] ', '')}}{{fields.nombre}} — {{fields.definicion}}"
+            fields:
+              - { name: "nombre", label: "Nombre visible", widget: "string", hint: "Como se muestra en el sitio, p. ej. «Hispánica»." }
+              - { name: "slug", label: "Slug", widget: "string", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minúsculas sin tildes ni eñes, con guion como separador (p. ej. critica-literaria).'], hint: "Se guarda en las fábulas y forma la URL. No lo cambies si ya hay fábulas que lo usan." }
+              - { name: "definicion", label: "Definición", widget: "string", required: false, hint: "Una línea que explique el valor. Ayuda a elegir bien al catalogar." }
+              - { name: "revisar", label: "Definición pendiente de revisión", widget: "boolean", default: false, required: false, hint: "Marcada en las definiciones redactadas por Claude. Desmárcala al darla por buena." }
 
   - name: "destacado"
     label: "Destacado de la home"
