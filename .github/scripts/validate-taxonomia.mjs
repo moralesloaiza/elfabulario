@@ -1,6 +1,7 @@
 // Valida que los campos de taxonomia de cada fabula usen solo slugs de la
-// lista cerrada definida en src/utils/taxonomia.ts (PERSONAJES, TEMAS, FORMAS,
-// TRADICIONES). Falla (exit 1) listando cada valor fuera del enum.
+// lista cerrada del Vocabulario (src/data/vocabulario/*.json: personajes,
+// temas, formas y tradiciones). Falla (exit 1) listando cada valor fuera de la
+// lista o repetido en la misma fabula.
 //
 // Pensado para CI: convierte el criptico [InvalidContentEntryDataError] de
 // Astro (que ademas se detiene en el PRIMER archivo y vuelca el enum entero)
@@ -10,23 +11,34 @@
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
-// ── Enums desde la fuente de verdad ──────────────────────────────────────────
-const tax = readFileSync('src/utils/taxonomia.ts', 'utf8');
-
-function extractEnum(name) {
-	const m = tax.match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const`));
-	if (!m) {
-		console.error(`No se pudo leer el enum ${name} de src/utils/taxonomia.ts`);
+// ── Valores desde la fuente de verdad (Vocabulario) ─────────────────────────
+// src/data/vocabulario/*.json, editables desde el panel. Además de leerlos,
+// comprueba que ningún slug esté repetido dentro de su archivo.
+function extractEnum(archivo) {
+	const ruta = `src/data/vocabulario/${archivo}.json`;
+	let valores;
+	try {
+		valores = JSON.parse(readFileSync(ruta, 'utf8')).valores;
+	} catch (e) {
+		console.error(`No se pudo leer ${ruta}: ${e.message}`);
 		process.exit(1);
 	}
-	return new Set([...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]));
+	const set = new Set();
+	for (const v of valores ?? []) {
+		if (set.has(v.slug)) {
+			console.error(`${ruta}: el slug "${v.slug}" esta repetido.`);
+			process.exit(1);
+		}
+		set.add(v.slug);
+	}
+	return set;
 }
 
 const ENUMS = {
-	personajes: { set: extractEnum('PERSONAJES'), multi: true },
-	temas: { set: extractEnum('TEMAS'), multi: true },
-	forma: { set: extractEnum('FORMAS'), multi: false },
-	tradicion: { set: extractEnum('TRADICIONES'), multi: false },
+	personajes: { set: extractEnum('personajes'), multi: true },
+	temas: { set: extractEnum('temas'), multi: true },
+	forma: { set: extractEnum('formas'), multi: false },
+	tradicion: { set: extractEnum('tradiciones'), multi: false },
 };
 
 // ── Parseo de frontmatter ────────────────────────────────────────────────────
@@ -83,15 +95,18 @@ for (const file of files) {
 	const bad = [];
 	for (const [key, { set, multi }] of Object.entries(ENUMS)) {
 		const values = multi ? parseList(fm, key) || [] : [parseScalar(fm, key)].filter(Boolean);
+		const vistos = new Set();
 		for (const v of values) {
 			if (!set.has(v)) bad.push(`${key}: "${v}"`);
+			else if (vistos.has(v)) bad.push(`${key}: "${v}" (repetido)`);
+			vistos.add(v);
 		}
 	}
 
 	if (bad.length) {
 		hasError = true;
 		console.error(`FAIL ${file}`);
-		for (const b of bad) console.error(`     valor fuera de la taxonomia -> ${b}`);
+		for (const b of bad) console.error(`     valor no valido -> ${b}`);
 	}
 }
 
@@ -100,11 +115,9 @@ if (hasError) {
 		'\nValidacion de taxonomia fallida: hay valores fuera de la lista cerrada.',
 	);
 	console.error(
-		'Corrige el slug en la fabula, o si es legitimo anadelo en 3 sitios:',
+		'Corrige el slug en la fabula o, si es legitimo, anadelo en el panel (Vocabulario)',
 	);
-	console.error(
-		'  1) el array en src/utils/taxonomia.ts  2) su mapa *_DISPLAY  3) el select en public/admin/config.yml',
-	);
+	console.error('o en el archivo correspondiente de src/data/vocabulario/.');
 	process.exit(1);
 }
 

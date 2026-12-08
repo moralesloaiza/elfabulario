@@ -66,10 +66,11 @@ function revisarFirma(data: Firma, ctx: z.RefinementCtx) {
 	}
 }
 
-// Los slugs válidos de la taxonomía viven en src/utils/taxonomia.ts.
-// Ese módulo es la fuente única de verdad: arrays de slugs + mapas de
-// display + bases de URL. DEBE mantenerse sincronizado a mano con los
-// `select` de public/admin/config.yml (panel editorial Decap).
+// Los slugs válidos de la taxonomía salen del Vocabulario
+// (src/data/vocabulario/*.json), que carga y valida src/utils/taxonomia.ts.
+// Los selectores del panel leen los mismos archivos: no hay listas que
+// sincronizar a mano.
+const sinRepetidos = (lista: string[]) => new Set(lista).size === lista.length;
 
 const fabulas = defineCollection({
 	loader: glob({ base: './src/content/fabulas', pattern: '**/*.md' }),
@@ -100,8 +101,12 @@ const fabulas = defineCollection({
 			// temas:      al menos uno obligatorio. Lista cerrada.
 			// forma:      obligatorio. 'verso' o 'prosa'.
 			// tradicion:  opcional. Tradición fabulística de origen.
-			personajes: z.array(z.enum(PERSONAJES)).default([]),
-			temas: z.array(z.enum(TEMAS)).min(1),
+			// Slugs del Vocabulario (src/data/vocabulario/*.json): un valor que no
+			// existe o que se repite en la misma fábula rompe la compilación.
+			personajes: z.array(z.enum(PERSONAJES)).default([]).refine(sinRepetidos, {
+				message: 'Hay un personaje repetido.',
+			}),
+			temas: z.array(z.enum(TEMAS)).min(1).refine(sinRepetidos, { message: 'Hay un tema repetido.' }),
 			forma: z.enum(FORMAS),
 			tradicion: z.preprocess(emptyToUndefined, z.enum(TRADICIONES).optional()),
 
