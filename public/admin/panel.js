@@ -240,18 +240,38 @@
     return Math.max(1, Math.round(palabras / PALABRAS_POR_MINUTO));
   }
 
-  // Nombre visible de una opción de un select, leído de config.yml.
-  function etiquetas(coleccion, campo) {
-    var mapa = {};
-    var f = coleccion.get('fields').find(function (x) { return x.get('name') === campo; });
-    var opciones = f && f.get('options');
-    if (opciones) {
-      opciones.forEach(function (o) {
-        if (typeof o === 'string') mapa[o] = o;
-        else mapa[o.get('value')] = o.get('label');
+  // Nombres visibles de personajes, temas, formas y tradiciones, leídos de la
+  // colección Vocabulario (src/data/vocabulario/*.json).
+  var vocabulario = null;
+
+  function cargarVocabulario(props) {
+    if (!vocabulario) {
+      vocabulario = Promise.all(
+        ['personajes', 'temas', 'formas', 'tradiciones'].map(function (archivo) {
+          return props.getCollection('vocabulario', archivo).then(
+            function (e) {
+              var d = e && e.get ? e.get('data') : e && e.data;
+              d = d && d.toJS ? d.toJS() : d;
+              var mapa = {};
+              ((d && d.valores) || []).forEach(function (v) { mapa[v.slug] = v.nombre; });
+              return mapa;
+            },
+            function () { return {}; }
+          );
+        })
+      ).then(function (r) {
+        return { personajes: r[0], temas: r[1], forma: r[2], tradicion: r[3] };
       });
     }
-    return mapa;
+    return vocabulario;
+  }
+
+  // Sin vocabulario cargado, el slug con mayúscula inicial.
+  function nombreDe(mapa, slug) {
+    if (!slug) return '';
+    if (mapa && mapa[slug]) return mapa[slug];
+    var t = String(slug).replace(/-/g, ' ');
+    return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
   // Datos de la ficha elegida en un campo de relación: Decap los guarda en
@@ -333,13 +353,9 @@
   }
 
   // ── Fábulas ─────────────────────────────────────────────────────────────
-  function aplicarFabula(doc, props) {
+  function aplicarFabula(doc, props, vocab) {
     var d = props.entry.get('data').toJS();
-    var col = props.collection;
-    var formas = etiquetas(col, 'forma');
-    var tradiciones = etiquetas(col, 'tradicion');
-    var temas = etiquetas(col, 'temas');
-    var personajes = etiquetas(col, 'personajes');
+    vocab = vocab || {};
     var autor = datosRelacion(props, 'autor', 'autores', d.autor);
     var traductor = datosRelacion(props, 'traductor', 'autores', d.traductor);
     var hrefAutor = '/autores/' + (d.autor || '') + '/';
@@ -364,13 +380,13 @@
     if (migas[1]) texto(migas[1], nombreAutor);
     texto(doc.querySelector('.encabezado h1'), d.titulo || '');
     texto(doc.querySelector('.encabezado .byline a span') || enlaceByline, nombreAutor);
-    var origen = d.tradicion ? tradiciones[d.tradicion] : autor && autor.nacionalidad;
+    var origen = d.tradicion ? nombreDe(vocab.tradicion, d.tradicion) : autor && autor.nacionalidad;
     pintarFila(
       doc,
       doc.querySelector('.encabezado .metadatos'),
       [
         origen,
-        formas[d.forma],
+        nombreDe(vocab.forma, d.forma),
         'Lectura ' + minutosLectura(d.body) + ' min',
         d.credito_ilustracion ? 'Ilustración de ' + d.credito_ilustracion : null,
       ].filter(Boolean),
@@ -422,8 +438,8 @@
 
     // Temas y personajes
     var grupos = [
-      { rotulo: 'Temas', valores: (d.temas || []).map(function (t) { return temas[t] || t; }) },
-      { rotulo: 'Personajes', valores: (d.personajes || []).map(function (p) { return personajes[p] || p; }) },
+      { rotulo: 'Temas', valores: (d.temas || []).map(function (t) { return nombreDe(vocab.temas, t); }) },
+      { rotulo: 'Personajes', valores: (d.personajes || []).map(function (p) { return nombreDe(vocab.personajes, p); }) },
     ].filter(function (g) { return g.valores.length; });
     var clasif = doc.querySelector('.articulo .clasificacion');
     if (grupos.length && articulo) {
@@ -613,6 +629,9 @@
       componentDidMount: function () {
         var self = this;
         var slug = this.props.entry.get('newRecord') ? null : this.props.entry.get('slug');
+        if (coleccion === 'fabulas') {
+          cargarVocabulario(this.props).then(function (v) { self.setState({ vocab: v }); });
+        }
         traerPlantilla(coleccion, slug).then(
           function (html) { self.setState({ html: html }); },
           function () { self.setState({ error: 'No se pudo cargar una página del sitio para la vista previa.' }); }
@@ -651,7 +670,7 @@
         var doc = this.marco && this.marco.contentDocument;
         if (!doc || !doc.body || !doc.querySelector('main')) return;
         try {
-          APLICAR[coleccion](doc, this.props);
+          APLICAR[coleccion](doc, this.props, this.state.vocab);
         } catch (e) {
           console.error('Vista previa:', e);
         }

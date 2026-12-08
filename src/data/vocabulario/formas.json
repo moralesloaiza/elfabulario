@@ -1,0 +1,16 @@
+{
+  "valores": [
+    {
+      "slug": "prosa",
+      "nombre": "Prosa",
+      "definicion": "Escrita en prosa, sin medida ni rima.",
+      "revisar": true
+    },
+    {
+      "slug": "verso",
+      "nombre": "Verso",
+      "definicion": "Escrita en verso, con medida y, por lo general, rima.",
+      "revisar": true
+    }
+  ]
+}
