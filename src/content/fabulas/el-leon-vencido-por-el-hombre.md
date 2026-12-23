@@ -3,7 +3,7 @@ titulo: El león vencido por el hombre
 resumen: Un sabio león observa la conveniencia de quien pinta una escena de lucha.
 fecha: 2025-06-12
 fecha_actualizada: 2026-12-04
-ilustracion: /src/assets/uploads/el-león-vencido-por-el-hombre-3.2.png
+ilustracion: /src/assets/uploads/el-leon-vencido-por-el-hombre.png
 spotify_url: https://open.spotify.com/episode/2y6bg4ayM3dhQ3MPqtiA1r?si=_gA76XiaT6yrbQMcj51vkA
 borrador: false
 personajes:

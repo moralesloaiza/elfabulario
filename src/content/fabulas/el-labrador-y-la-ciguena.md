@@ -3,7 +3,7 @@ titulo: El labrador y la cigüeña
 resumen: Una cigüeña aprende sobre las consecuencias de las malas cercanías.
 fecha: 2025-06-19
 fecha_actualizada: 2026-11-11
-ilustracion: /src/assets/uploads/el-labrador-y-la-cigüeña.png
+ilustracion: /src/assets/uploads/el-labrador-y-la-ciguena.png
 spotify_url: https://open.spotify.com/episode/66Wezppv5ORLtLnCKqiJWt?si=t2KvMKNkS5yzPdXNJpgo8w
 borrador: false
 personajes:

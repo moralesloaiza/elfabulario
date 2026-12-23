@@ -5,7 +5,7 @@ resumen: Un león en sus últimos días recibe coces y dentelladas de los mismos
   injuria del burro.
 fecha: 2026-05-15
 fecha_actualizada: 2026-12-04
-ilustracion: /src/assets/uploads/el-león-envejecido-1.1.png
+ilustracion: /src/assets/uploads/el-leon-envejecido.png
 foco: 50
 spotify_url: https://open.spotify.com/episode/6WcykmafoYhV3HWy5YTfiQ?si=RM-CvgZ6RXeuKqdBaNSLkQ
 borrador: false

@@ -5,7 +5,7 @@ resumen: Un león enamorado de una zagala accede a que el padre, prudente, le
   matan.
 fecha: 2026-05-15
 fecha_actualizada: 2026-12-04
-ilustracion: /src/assets/uploads/el-león-enamorado-3.2.png
+ilustracion: /src/assets/uploads/el-leon-enamorado.png
 spotify_url: https://open.spotify.com/episode/524FWhs3sSGdsoeHxoVvjr?si=3U5W2JdJRyWCW0TLKFqCZQ
 borrador: false
 personajes:
