@@ -2,9 +2,17 @@ name: Slugificar ilustraciones
 
 # Tras cada subida de ilustraciones a main (típicamente un commit de Decap, que
 # ocurre server-side y no dispara hooks locales), normaliza los nombres de
-# `src/assets/uploads/` al slug del contenido que las referencia y commitea el
-# resultado. El push lo hace GITHUB_TOKEN, que NO vuelve a disparar workflows:
-# sin bucle. `workflow_dispatch` permite correrlo a mano.
+# `src/assets/uploads/` al slug del contenido que las referencia y propone el
+# resultado en un PR. No puede commitear en main: la rama está protegida y solo
+# admite cambios por PR (GH006). Siempre usa la misma rama, así que hay como
+# mucho un PR abierto, que se actualiza con cada subida.
+#
+# Requiere «Allow GitHub Actions to create and approve pull requests» en
+# Settings → Actions → General → Workflow permissions.
+#
+# Los PR creados con GITHUB_TOKEN no disparan validate-pr.yml; por eso las
+# ilustraciones se validan aquí antes de abrirlo. `workflow_dispatch` permite
+# correrlo a mano.
 
 on:
   push:
@@ -12,10 +20,12 @@ on:
     paths:
       - 'src/assets/uploads/**'
       - 'src/content/**'
+      - '.github/workflows/slugify-uploads.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: slugify-uploads
@@ -27,23 +37,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      # El script solo usa APIs nativas de Node + git; no hacen falta deps.
+      # Los scripts solo usan APIs nativas de Node + git; no hacen falta deps.
       - name: Slugificar ilustraciones
         run: node scripts/slugify-uploads.mjs
 
-      - name: Commitear si hubo renombres
+      - name: Validar ilustraciones
+        run: node .github/scripts/validate-images.mjs
+
+      - name: Abrir o actualizar el PR si hubo renombres
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAMA: bot/slugificar-ilustraciones
+          TITULO: Normalizar los nombres de las ilustraciones
         run: |
           if [ -z "$(git status --porcelain)" ]; then
-            echo "Nada que renombrar: todas las ilustraciones ya están slugificadas."
+            echo "Nada que renombrar."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$RAMA"
           git add -A
-          git commit -m "chore(uploads): slugificar ilustraciones [skip ci]"
-          git push
+          git commit -m "chore(uploads): slugificar ilustraciones"
+          git push --force origin "$RAMA"
+
+          abierto=$(gh pr list --head "$RAMA" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$abierto" ]; then
+            echo "PR #$abierto actualizado."
+            exit 0
+          fi
+          if ! gh pr create --base main --head "$RAMA" --title "$TITULO" \
+            --body "Renombra las ilustraciones recién subidas al slug de su contenido y actualiza las referencias. Generado por \`slugify-uploads.yml\`; \`validate-images.mjs\` pasa."; then
+            echo "::error::La rama $RAMA está subida, pero no se pudo abrir el PR. Revisa que esté activo «Allow GitHub Actions to create and approve pull requests» en Settings → Actions → General."
+            exit 1
+          fi
