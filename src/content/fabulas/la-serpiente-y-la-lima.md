@@ -2,8 +2,9 @@
 titulo: La serpiente y la lima
 resumen: Una serpiente intenta inútilmente dañar algo más fuerte que ella.
 fecha: 2025-06-20
-fecha_actualizada: 2026-05-07
+fecha_actualizada: 2026-12-23
 ilustracion: /src/assets/uploads/la-serpiente-y-la-lima.png
+spotify_url: https://open.spotify.com/episode/3KrbG6qnAK4Ydns24x2rs8
 borrador: false
 personajes:
   - culebra

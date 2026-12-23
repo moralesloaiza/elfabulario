@@ -2,7 +2,9 @@
 titulo: El pato y la serpiente
 resumen: "Un pato se ufana de dominar tres elementos —andar, nadar y volar— hasta que una serpiente examina con qué destreza hace cada cosa."
 fecha: 2026-05-31   # MARCADOR: fijar la fecha real al publicar
+fecha_actualizada: 2026-12-23
 ilustracion: /src/assets/uploads/el-pato-y-la-serpiente.png
+spotify_url: https://open.spotify.com/episode/4qpFDXhT526WCObVfQQX7i
 borrador: false
 personajes: [pato, serpiente]
 temas: [vanidad, soberbia, astucia]
