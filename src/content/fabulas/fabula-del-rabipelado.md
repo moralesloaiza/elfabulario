@@ -2,8 +2,9 @@
 titulo: Fábula del rabipelado
 resumen: Esta fábula demuestra el precio que puede tener algunas veces la vanidad.
 fecha: 2012-01-04
-fecha_actualizada: 2026-05-14
+fecha_actualizada: 2026-12-23
 ilustracion: /src/assets/uploads/fabula-del-rabipelado.png
+spotify_url: https://open.spotify.com/episode/6KYXAaw5QpzVYeBjrAjoPl
 borrador: false
 personajes:
   - ardilla
@@ -39,7 +40,7 @@ accedió con un fino: —Desde luego…
 
    —¡Me queda como un clavo!,
 dijo el rabipelado muy contento,
-y dándose las gracias fue al momento
+y dándole las gracias fue al momento
 a mostrárselo a su esposa el nuevo rabo.
 
    Mas la rabipelada
