@@ -39,7 +39,7 @@ accedió con un fino: —Desde luego…
 
    —¡Me queda como un clavo!,
 dijo el rabipelado muy contento,
-y dándose las gracias fue al momento
+y dándole las gracias fue al momento
 a mostrárselo a su esposa el nuevo rabo.
 
    Mas la rabipelada
