@@ -1,7 +1,7 @@
 ---
 nombre: Cayetano Fernández Cabello
 tipo: clasico
-imagen: /src/assets/uploads/cayetano-fernández-cabello.png
+imagen: /src/assets/uploads/cayetano-fernandez-cabello.png
 nacionalidad: Español
 nacimiento: 1820
 muerte: 1901
