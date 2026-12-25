@@ -1,7 +1,7 @@
 ---
 // Generador de «imágenes-cita» para El Fabulario: un diálogo que convierte las
 // frases (prosa) o versos (verso) elegidos de la fábula en una tarjeta para
-// compartir (Instagram, TikTok, WhatsApp…). Dibuja en <canvas> en el cliente,
+// compartir (TikTok, WhatsApp…). Dibuja en <canvas> en el cliente,
 // así que descargar y compartir (bandeja nativa del SO, con archivo) funcionan
 // de verdad sobre el hosting estático.
 //
@@ -517,7 +517,7 @@ const cuerpoSelector = forma === 'verso' ? '.prose--verso' : '.articulo .prose';
         ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
       }
 
-      // Zona segura: en Story (9:16) Instagram cubre la franja superior (usuario,
+      // Zona segura: en Story (9:16) la aplicación cubre la franja superior (usuario,
       // seguir) y la inferior (pie, música, botones). El marco y el contenido se
       // recogen ahí dentro para que nada quede tapado ni pegado al borde.
       var mx = Math.round(W * 0.055);
