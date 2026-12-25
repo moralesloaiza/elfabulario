@@ -3,7 +3,7 @@
 // compacta, con la frase a la izquierda y el CTA coral a la derecha. Enlace, no
 // embed (el embed real vive en la ficha de fábula, Fase 3): cero JS de terceros.
 // Nota WCAG: el rótulo sobre coral va en NEGRO (4.58:1 AA); en marfil no cumple.
-import { SPOTIFY_SHOW_URL, INSTAGRAM_URL } from '../consts';
+import { SPOTIFY_SHOW_URL } from '../consts';
 ---
 
 <section class="seccion-spotify" aria-labelledby="spotify-titulo">
@@ -20,15 +20,6 @@ import { SPOTIFY_SHOW_URL, INSTAGRAM_URL } from '../consts';
 				aria-label="Escuchar en Spotify (se abre en una pestaña nueva)"
 			>
 				Escuchar en Spotify
-			</a>
-			<a
-				class="spotify-cta spotify-cta--secundario"
-				href={INSTAGRAM_URL}
-				target="_blank"
-				rel="noopener"
-				aria-label="Seguir en Instagram (se abre en una pestaña nueva)"
-			>
-				Seguir en Instagram
 			</a>
 		</div>
 	</div>
@@ -85,12 +76,5 @@ import { SPOTIFY_SHOW_URL, INSTAGRAM_URL } from '../consts';
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-sm);
-	}
-	/* Secundario (Instagram): contorno marfil sobre la franja negra, para no
-	   competir con el CTA coral de Spotify. */
-	.spotify-cta--secundario {
-		color: var(--color-marfil);
-		background: transparent;
-		box-shadow: inset 0 0 0 var(--rule-thin) var(--color-marfil);
 	}
 </style>
