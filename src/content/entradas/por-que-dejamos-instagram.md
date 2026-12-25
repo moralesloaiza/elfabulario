@@ -2,7 +2,7 @@
 titulo: Por qué dejamos Instagram
 fecha: 2026-12-25
 resumen: Instagram inhabilitó la cuenta de El Poemario, nuestro portal hermano, sin una explicación concreta. Por eso cerramos también la de El Fabulario.
-ilustracion: /src/assets/uploads/entrada-nuestro-breve-paso-por-instagram.png
+ilustracion: /src/assets/uploads/entrada-por-que-dejamos-instagram.png
 borrador: false
 curador: Don Alejandro
 es_seudonimo: true
