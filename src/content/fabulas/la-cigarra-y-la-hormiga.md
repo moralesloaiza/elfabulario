@@ -94,7 +94,7 @@ las llaves del granero:
 —¡Yo prestar lo que gano
 con un trabajo inmenso!
 Dime, pues, holgazana,
-¿que has hecho en el buen tiempo?
+¿qué has hecho en el buen tiempo?
 —Yo, dijo la Cigarra,
 a todo pasajero
 cantaba alegremente,
