@@ -24,11 +24,11 @@ traduccion: false
 
 Púsose la nariz mal humorada
 y dijo a los dos ojos:
-"ya me tienen ustedes jorobada
-cargando los anteojos".
+«ya me tienen ustedes jorobada
+cargando los anteojos».
 
-"Para mí no se han hecho. Que los sude
-el que por ellos mira";
+«Para mí no se han hecho. Que los sude
+el que por ellos mira»;
 y diciendo y haciendo se sacude,
 y a la calle los tira.
 

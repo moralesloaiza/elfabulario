@@ -161,11 +161,11 @@ le alumbra la memoria...
 ...Pero bien pronto dijo
 gacha y desconsolada:
 
-"¡Oh, breve regocijo!
+«¡Oh, breve regocijo!
 ¡Oh, pérfidas quimeras!
 ¡Oh, deslumbrante nada!...
 Ah, si a lo menos fueras
-un grano de cebada!"
+un grano de cebada!»
 
 Y dando otra escarbada
 volvió a enterrar colérica

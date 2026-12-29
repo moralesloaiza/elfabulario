@@ -29,7 +29,7 @@ nota_curador: >2
 
     2. **Centinela:** persona o animal encargado de vigilar y dar aviso ante cualquier peligro; el papel que el campesino encomienda al gato.
 
-    3. **Timorato:** que actúa con excesivo temor o cautela ante el riesgo; adjetivo que la moraleja aplica, con ironía, a los gobiernos que ponen "gatos" a cuidar el "queso".
+    3. **Timorato:** que actúa con excesivo temor o cautela ante el riesgo; adjetivo que la moraleja aplica, con ironía, a los gobiernos que ponen «gatos» a cuidar el «queso».
 ---
 
 Un campesino que en su alacena

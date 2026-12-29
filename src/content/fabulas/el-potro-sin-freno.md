@@ -25,12 +25,12 @@ nota_curador: >-
   3. **Freno:** en la fábula, tanto el bocado que gobierna al caballo como símbolo de la disciplina y el consejo que el potro rechaza.
 ---
 
-"¡Hoy no! ¡No aguanto freno ni jinete!
-¡Sin carga y libre correré mejor!
+«¡Hoy no! ¡No aguanto freno ni jinete!
+¡Sin carga y libre correré mejor!»
 dijo al amo un caballo mozalbete
 que a otro a correr soberbio desafío.
 
---"¡Aguarda" grita el dueño, él no le escucha,
+«¡Aguarda!» grita el dueño, él no le escucha,
 y dada la señal -¡uno, dos!- ¡tres! –
 parten a un tiempo en su ardorosa lucha,
 con su jinete el otro, éste sin él.

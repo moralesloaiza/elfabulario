@@ -22,7 +22,7 @@ nota_curador: >-
 
   1. **Confite:** dulce pequeño, por lo común una almendra o semilla recubierta de un baño de azúcar.
 
-  2. **Basilisco:** animal fabuloso al que la tradición atribuía una mirada capaz de matar; "de basiliscos" se usa aquí como comparación para describir una rabia feroz.
+  2. **Basilisco:** animal fabuloso al que la tradición atribuía una mirada capaz de matar; «de basiliscos» se usa aquí como comparación para describir una rabia feroz.
 
   3. **Morriña:** en sentido coloquial antiguo, tristeza o decaimiento físico; aquí describe el malestar de la niña tras el empacho.
 ---
