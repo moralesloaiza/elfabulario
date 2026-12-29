@@ -37,8 +37,8 @@ con su jinete el otro, éste sin él.
 
 ¿Qué sucedió? Bien pronto se desboca,
 y ciego, incontenible, se estrelló
-y cayó muerto, en pena de su loca sorda
-desobediencia y presunción.
+y cayó muerto, en pena de su loca
+sorda desobediencia y presunción.
 
 Y así corre a perderse el necio niño
 que no sabe escuchar y obedecer,

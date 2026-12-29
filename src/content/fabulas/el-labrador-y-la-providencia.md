@@ -62,7 +62,7 @@ Calabazas, melones y pepinos? »
 Bien oportunamente,
 Al tiempo que esto dijo,
 Cayendo una bellota,
-Le pegó en las narices de improvisto:
+Le pegó en las narices de improviso:
 « Pardiez, prorrumpió entonces
 El labrador sencillo;
 Si lo que fué bellota
