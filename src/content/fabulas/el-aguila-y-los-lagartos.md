@@ -36,7 +36,7 @@ nota_curador: >-
 
   1. **Cumbre:** parte más alta de un monte o montaña.
 
-  2. **Trepar:** subir a un lugar alto valiéndose de pies y manos, o condificultad.
+  2. **Trepar:** subir a un lugar alto valiéndose de pies y manos, o con dificultad.
 
   3. **Reptil:** animal vertebrado que se desplaza reptando o con extremidades muy cortas; aquí, término genérico aplicado a los lagartos.
 ---

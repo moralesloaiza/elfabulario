@@ -44,32 +44,32 @@ Sin melindres ni escrúpulos
 torna a diestra y siniestra a sus anchas;
 levántase, sacúdese,
 y declárase fresca, entonada.
-"--¡Qué bárbara, qué estúpida!"
+«¡Qué bárbara, qué estúpida!»
 La perrita le dijo al mirarla;
-"con semejante método
-"se fatiga uno más, se quebranta.
+«con semejante método
+se fatiga uno más, se quebranta.
 
-"Yo misma estoy exánime
-"aunque vine en las faldas de mi ama;
-"mas dormiré a lo príncipe
-"y mañana estaré descansada."
+Yo misma estoy exánime
+aunque vine en las faldas de mi ama;
+mas dormiré a lo príncipe
+y mañana estaré descansada».
 
-"--¡Cálla! la otra replícale.
-"Lo que postra es el ocio y las faldas;
-"los zánganos son débiles;
-"sólo aquel que trabaja descansa.
+«¡Calla!» la otra replícale.
+«Lo que postra es el ocio y las faldas;
+los zánganos son débiles;
+sólo aquel que trabaja descansa.
 
-"Viniste cual canónigo,
-"y por eso te sientes postrada;
-"yo a ti y a doña Próspera
-"traje encima y por eso estoy guapa.
+Viniste cual canónigo,
+y por eso te sientes postrada;
+yo a ti y a doña Próspera
+traje encima y por eso estoy guapa.
 
-"El trabajo es paz íntima,
-"salud, fuerza, riqueza, esperanza,
-"perros vagos o inútiles
-"mueren de hambre o les da mal de rabia.
+El trabajo es paz íntima,
+salud, fuerza, riqueza, esperanza,
+perros vagos o inútiles
+mueren de hambre o les da mal de rabia.
 
-"Si ansías reposo, agítate,
-"y desvélate y cuida la casa.
-"La vida sibarítica
-"cría enfermos, mendigos y mandrias."
+Si ansías reposo, agítate,
+y desvélate y cuida la casa.
+La vida sibarítica
+cría enfermos, mendigos y mandrias».

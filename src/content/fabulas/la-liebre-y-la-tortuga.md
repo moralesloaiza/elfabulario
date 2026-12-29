@@ -47,7 +47,7 @@ nota_curador: >-
 
     5. **Prendas:** lo que cada una pone en juego en la apuesta; aquello que se arriesga.
 
-    6. **Calendas:** «mandar a las calendas» significa dejar algo para nunca, porque ese día no figuraba en el calendario romano.
+    6. **Calendas:** primer día de cada mes en la antigua Roma; despedir a alguien «a las calendas» (griegas) es dejarlo para nunca, porque los griegos no las tenían.
 
     7. **Yermo:** terreno despoblado y sin cultivar.
 

@@ -43,21 +43,21 @@ nota_curador: >-
 ---
 
 Dijo al Caballo el Gorrión:
-"tu comedero está lleno,
+«tu comedero está lleno,
 mientras yo bostezo y peno
-sin migaja de ración".
+sin migaja de ración».
 
-"Dos granos menos o más
+«Dos granos menos o más
 ¿a ti qué te importa, di?
 ¿Podré tomarlos de aquí
-y tú te incomodarás?"
+y tú te incomodarás?»
 
 Y el Caballo respondióle
-"trátame con más confianza;
+«trátame con más confianza;
 hay para entrambos, y alcanza
-para tu amada y tu prole".
+para tu amada y tu prole».
 
-¡Gracias!" trinó el pajarito,
+«¡Gracias!» trinó el pajarito,
 y sin temor ni querella
 comieron de una gamella
 como hermano y hermanito.

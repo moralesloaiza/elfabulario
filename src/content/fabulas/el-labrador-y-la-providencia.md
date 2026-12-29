@@ -51,15 +51,15 @@ Entre mil producciones
 Hijas de su cultivo,
 Veía calabazas,
 Melones por los suelos esparcidos,
-« ¿Por qué la Providencia.
+« ¿Por qué la Providencia,
 Decía entre sí mismo,
 Puso a la ruin bellota
 En elevado, preeminente sitio?
 ¿Cuánto mejor sería
-Que trocando el destino.
+Que trocando el destino,
 Pendiesen de las ramas
 Calabazas, melones y pepinos? »
-Bien oportunamente.
+Bien oportunamente,
 Al tiempo que esto dijo,
 Cayendo una bellota,
 Le pegó en las narices de improvisto:
