@@ -1,6 +1,7 @@
 ---
 nombre: Cayetano Fernández Cabello
 tipo: clasico
+glosa: "Escribió para el futuro Alfonso XII fábulas devotas sobre la humildad cristiana."
 imagen: /src/assets/uploads/cayetano-fernandez-cabello.png
 nacionalidad: Español
 nacimiento: 1820
