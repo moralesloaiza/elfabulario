@@ -2,7 +2,7 @@
 titulo: ¿Por qué Samaniego dice "la águila" y no "el águila"?
 fecha: 2026-05-18
 resumen: Un detalle que llama la atención en las fábulas de este autor español.
-ilustracion: /src/assets/uploads/àguila-i-tortuga-sobre-la-costa-mediterrània.png
+ilustracion: /src/assets/uploads/por-que-samaniego-dice-la-aguila-y-no-el-aguila.png
 borrador: false
 curador: Don Alejandro
 es_seudonimo: true
