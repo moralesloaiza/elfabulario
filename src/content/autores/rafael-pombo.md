@@ -1,6 +1,7 @@
 ---
 nombre: Rafael Pombo
 tipo: clasico
+glosa: "Creador de Rinrín Renacuajo; sus fábulas risueñas son la primera poesía de muchos niños."
 imagen: /src/assets/uploads/rafael-pombo.png
 nacionalidad: Colombiano
 muerte: 1912
